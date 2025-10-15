@@ -1,0 +1,192 @@
+Project 1: Introduction to Deep Learning
+Using a Feed Forward Neural Network (FFNN)
+
+
+
+1 Objectives
+   This lab has a two-fold objective: 
+   i) Introduce students to PyTorch and help them under- stand the performance of neural networks in classification tasks; and ii) Provide students with a first-hand experience of how an AI & Cybersecurity lab is conducted, including the preparation of a non-graded report that will serve as practice for future evaluated ones.
+   
+   Specifically, students will:
+   1.1 Learn how to use PyTorch for model engineering, building, and training neural networks.
+   1.2 Compare the performance of shallow and deep networks.
+   1.3 Experiment with different hyperparameters, optimizers and architectures.
+   1.4 Explore overfitting and apply normalization techniques such as dropout and batch nor- malization.
+
+
+
+2 Lab Rules
+Each student must join a group. Groups are self-organized and consist of 3 students. Each group must submit four zip files, one for each lab activity. The zip must contain:
+2.1 A report (maximum 10 pages) describing the approach, experiments, and results. The report can include tables and plots to support the analysis. Use the following naming convention: groupID_labX.pdf (replace ID with your group ID; X with the Lab number).
+2.2 The Jupyter notebook(s) and code (e.g., libraries with classes and functions written by you) to solve the tasks.
+   - Best practice: Add comments and headers (Markdown) sections to understand what you are doing. They will i) help you tomorrow to understand what you did today and ii) help us to interpret your solution correctly.
+   - The notebook needs to be executed: code and results must be visible so that we can interpret what you have done and what the results look like.
+   - Must run: the code must work if we need to run it again.
+   - Submission format: Include the notebook file (.ipynb) and an HTML export for easier review.
+Use the following naming convention for the zip files: groupID_labX.zip. Also, notice that:
+2.3 The report of the first lab will not contribute to the final examination.
+2.4 You must submit the report of the first lab in order to have the other labs corrected. We will not correct reports of groups that did not produce the report of the first lab.
+
+2.5 Submissions of the first report before the date 01/12/2025 can yield an extra point for the exam.
+2.6 All other reports will normally contribute to the final grade, as explained in the teaching portal1.
+2.7 You may submit the four reports up to two weeks before any exam session. The report submission date and the written exam date can differ - for example, you may take the written exam in June and submit the reports in September.
+
+
+
+3 Dataset: CICIDS2017 Dataset Description
+   The CICIDS2017 dataset, developed by the Canadian Institute for Cybersecurity (CIC) at the University of New Brunswick, serves as a comprehensive benchmark for the evaluation of intrusion detection systems (IDS) and intrusion prevention systems (IPS). This dataset addresses the limitations of previous datasets by providing a realistic representation of modern network traffic that includes both benign activity and a variety of common cyberattacks.
+   More information about the CICIDS2017 dataset can be found at Kaggle - CICIDS2017 and on the website University of New Brunswick - CICIDS2017 pages.
+
+3.1 Dataset Characteristics
+3.1.1 Timeframe: Data collection spanned five days, from 9 a.m. on Monday, July 3, 2017, to 5 p.m. on Friday, July 7, 2017. Each day focused on specific traffic patterns:
+   - Monday: Exclusively benign traffic.
+   - Tuesday to Friday: A mixture of benign traffic and various attack scenarios carried out both in the morning and in the afternoon.
+3.1.2 Attack Types: Your dataset contains a subset of the original attacks. You have the following attack vectors:
+   - Benign
+   - PortScan
+   - DoS Hulk
+   - Brute Force
+3.1.3 Data Format: The dataset consists of a CSV file with labeled data streams. Each flow is labeled with a timestamp, source and destination IPs, source and destination ports, protocols and attack types.
+
+3.2 Key Features
+   We have selected a subset of the original features to make it easier for you to analyse. The selected features are:
+3.2.1 Flow Duration: Total duration of the network flow.
+3.2.2 Flow IAT Mean: Mean inter-arrival time between packets in the flow.
+3.2.3 Fwd PSH Flags: Count of PUSH (PSH) flags in forward direction.
+3.2.4 Bwd Packet Length Mean: Average packet length in the backward direction.
+3.2.5 Bwd Packet Length Max: Maximum packet length in the backward direction.
+3.2.6 Flow Bytes/s: Number of bytes per second in the flow.
+3.2.7 Down/Up Ratio: Ratio between the number of packets in the backward direction and the number of packets in the forward direction.
+3.2.8 SYN Flag Count: Count of packets for which the SYN flag is set.
+3.2.9 Fwd Packet Length Mean: Average length of the packets in the forward direction.
+3.2.10 Fwd IAT Std: Standard deviation of inter-arrival times between the forward packets.
+3.2.11 Packet Length Mean: Mean packet length over the entire flow.
+3.2.12 Fwd Packet Length Max: Maximum length of the packets in the forward direction.
+3.2.13 Subflow Fwd Packets: Number of packets in forward direction within a detected sub- flow.
+3.2.14 Flow Packets/s: Number of packets per second in the flow.
+3.2.15 Label: Classification label indicating the type of traffic (e.g., Benign, PortScan, etc.).
+3.2.16 Total Fwd Packets: Total number of packets sent in the forward direction.
+3.2.17 Destination Port: Port number of the destination host.
+
+
+
+4 Tasks
+   Students must create a Machine Learning pipeline based on a Feed Forward Neural Network (FFNN) that performs all required steps. Each task describes the steps to follow.
+
+4.1 Task 1: Data Preprocessing
+   The first task in developing a Machine Learning pipeline starts with a good preprocessing step. Start by preprocessing the dataset. Report the most important steps and interme- diate results:
+4.1.1 Remove missing values (NaN) and duplicate entries.
+   - Q: How many samples did you have before and after removing missing and duplicates entries?
+4.1.2 Split the dataset to extract a training, validation and test sets (60%, 20%, 20%).  -
+Remember to set the seeds if you want reproducibility.
+4.1.3 Focus on the training and validation partitions. Check for the presence of outliers and decide on the correct normalization.
+   - Q: How did you normalize the data? Why did you choose it?
+
+4.2 Task 2: Shallow Neural Network
+   Design your first Neural Network. Start by creating three models (one for each # Neurons per Layer) having a neural network with a single-layer and the following hyperparameters:
+# Hyperparameter	value
+# Layers	1
+# Neurons per Layer	{32, 64, 128}
+Activation	Linear
+Weight Initialization	Default
+Batch Size	64
+Loss Function	Cross-Entropy
+Optimizer	AdamW
+Learning Rate	0.0005
+Epochs & Early Stopping	100 or shorter based on the designed criteria
+Regularization	None
+
+   After you have trained the models, evaluate their performance using the datasets to answer the following questions.
+4.2.1 Plot the loss curves during training on the training and validation set of the three models. What is their evolution? Do they converge?
+4.2.2 How do you select the best model across epochs?
+4.2.3 Focus and report the classification reports of the validation set of the three models. How is the performance of the validation reports across the different classes? Is the performance good or poor? Why?
+4.2.4 Now, focus on the best model you chose. Consider the classification report on the test set and compare it with respect to the one of the validation set. Is the performance similar? I.e., does the model generalize?
+   Use the architecture (number of neurons) with the best performance and change the acti- vation function with the ReLu activation function. Now train the model again.
+4.2.5 Focus and report the classification report of the validation set. Does the model perform better in a specific class?
+4.2.6 Would it be correct to compare the results on the test set?
+
+4.3 Task 3: The impact of Specific Features
+   As you learned in the lecture, biases in data collection can carry over to the model and become wrong inductive biases. For instance, all Brute Force attacks in your dataset originate from port 80.
+4.3.1 Is this a reasonable assumption?
+4.3.2 Replace port 80 with port 8080 for the Brute Force attacks in the Test set. Use the model you previously trained for inference: considering the validation classification report, does the performance change? How does it change? Why?
+
+
+Now remove the feature port from the original dataset (use this dataset from now on
+for the entire lab) and repeat all preprocessing steps.
+4.3.3 How many PortScan do you now have after preprocessing (e.g., removing duplicates)? How many did you have before?
+4.3.4 Why do you think PortScan is the most affected class after dropping the duplicates?
+4.3.5 Are the classes now balanced?
+
+4.4 Task 4: The impact of the Loss Function
+Now repeat the training process with the best architecture found in the previous step
+4.4.1 How does the performance change? Can you still classify the rarest class?
+   To improve performance and take into account the imbalance between classes, you should use a weighted loss. Use the parameter weight of the class CrossEntropyLoss, which ex- pects a tensor of the class weights. To estimate the weights, you can use the sklearn function compute_class_weight and set class_weight to "balanced".
+4.4.2 Which partition do you use to estimate the class weights? Now, repeat the training process with the new loss:
+4.4.3 How does the performance change per class and overall? In particular, how does the
+accuracy change? How does the f1 score change?
+
+
+
+
+5 Task 5: Deep Neural Network
+   Now extend the architecture by adding multiple layers to design your first Deep Learning architecture.
+
+5.1 Design the first Deep Learning
+   Design your first Deep Learning Feed Forward Neural Network with the following charac- teristics:
+# Hyperparameter	Value
+# Layers	Choose: 3 to 5
+# Neurons per Layer	Choose: 2 to 32 (layers can have different sizes)
+Activation	ReLu
+Weight Initialization	Default
+Batch Size	64
+Loss Function	Cross-Entropy
+Optimizer	AdamW
+Learning Rate	0.0005
+Epochs & Early Stopping	50 or shorter based on the designed criteria
+Regularization	None
+
+For each number of layers, try 2 combinations of Neurons per layer (6 architectures in total):
+
+
+5.1.1 Plot and analyze the losses. Do the models converge?
+5.1.2 Calculate the performance in the validation set and identify the best-performing archi- tecture. How do you select one?
+5.1.3 Evaluate and report the performance of the best model in the test set.
+
+5.2 The impact of Batch Size
+   Use the best hyperparameter identified in the previous step and experiment with different batch sizes. In particular, use as batch size: {4, 64, 256, 1024}.
+5.2.1 Does performance change? And why? Report the validation results.
+5.2.2 How long does it take to train the models depending on the batch size? And why?
+
+5.3 The impact of the Optimizer
+   Finally, evaluate here how the optimizers affect the classification performance, training time and loss trend.
+   The evaluated optimizers are: Stochastic Gradient Descent (SGD), SGD with Momentum (0.1, 0.5, 0.9) and AdamW.
+5.3.1 Is there a difference in the trend of the loss functions?
+5.3.2 How long does it take to train the models with the different optimizers? And why? Now, focus on the architecture with the best optimizer.
+5.3.3 Evaluate the effects of the different learning rates and epochs. Report the test results for
+the best model.
+
+
+
+
+6 Task 6: Overfitting and Regularization
+This last task is based on a Feed Forward Neural Network with the following characteristics:
+# Hyperparameter	Value
+# Layers	6
+# Neurons per Layer	{256, 128, 64, 32, 16}
+Activation	ReLu
+Weight Initialization	Default
+Batch Size	128
+Loss Function	Cross-Entropy
+Optimizer	AdamW
+Learning Rate	0.0005
+Epochs & Early Stopping	50
+ Regularization	None	
+   NOTICE: Each # Neurons per Layer describes how many neurons must be present in each layer. For example: 1st layer 256, 2nd layer 128 etc.
+
+6.1 What do the losses look like? Is the model overfitting?
+   Now apply normalization techniques (dropout, batch normalization) and play with the regularization of the weights (AdamW's weight decay).
+6.2 What impact do the different normalization techniques have on validation and testing performance?
+
+
+
+
