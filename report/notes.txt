@@ -1,0 +1,136 @@
+Task 1- data processing
+    Q: How many samples did you have before and after removing missing and duplicates entries?
+    R: From 31502 to 19393
+
+    We drop infinite since there are few of those, duplicates and NaN entries
+    Split the dataset to extract a training, validation and test sets (60%, 20%, 20%). 
+    Remember to set the seeds if you want reproducibility.
+    From the print we also can see the split is balanced among the classes. To look for outliers we use
+    histogram and describe() method. There are outliers almost on all the features
+
+    Q: How did you normalize the data? Why did you choose it?
+    R: Data is standardized using StandardScalar, transform and the print the result of X_train just
+        to check the standardization gone well. The mean is near to 0 and the std near to 1.
+
+Task 2 - Shallow Neural Network
+    Read data form processed data (done before), swith to GPU and trasform data to tensors. 
+    Creation of the three neural network as explained on the track. Defined the model (linear) with input,
+    hidden and output, optimizer and loss function (CrossEntropy).
+    Plot of accuracy and other metrics
+
+    Q: Plot the loss curves during training on the training and validation set of the three models.
+        What is their evolution? Do they converge?
+    R: In case of 32 neurons the curve converges, train and test accuracy circa 88.
+        In case of 64 neurons the curve still converges, the accuracy increases to 90.
+        In the last case with 128 neurons the curve converges as well but is less flat, the accuracy decreases to 88.
+        The best one is so the second model with 64 neurons.
+
+    Q: How do you select the best model across epochs?
+    R: 
+
+    Q: Focus and report the classification reports of the validation set of the three models.
+        How is the performance of the validation reports across the different classes? Is the
+        performance good or poor? Why?
+    R: With 32 neurons:
+        With 64 neurons:
+        With 128 neurons:
+
+    Q: Now, focus on the best model you chose. Consider the classification report on the test set
+        and compare it with respect to the one of the validation set. Is the performance similar?
+        I.e., does the model generalize?
+    R: 
+
+
+    Now we add an activation function (ReLU).
+    Q: Focus and report the classification report of the validation set. Does the model perform
+        better in a specific class?
+    R: The loss is lower, circa 0.1, generally the model performs better on class 2
+
+
+    Q: Would it be correct to compare the results on the test set?
+    R: Yes(?)
+
+
+
+Task 3 - The Impact of Specific Features
+    Q: All Brute Force attacks in your dataset originate from port 80Is this a reasonable assumption?
+    R: Of course it does not.
+
+    Q: Replace port 80 with port 8080 for the Brute Force attacks in the Test set. Use the model
+        you previously trained for inference: considering the validation classification report,
+        does the performance change? How does it change? Why?
+    R: To do it we take the X_test not standardized, we replace the port 80 with port 8080, where y_test == 1
+     (Brute Force) from our encoder and then we standardized it again (X_test_mod_std).
+        The performance are  
+    
+    Now remove the feature port from the original dataset (use this dataset from now on for the
+    entire lab) and repeat all preprocessing steps.
+
+    Q: How many PortScan do you now have after preprocessing (e.g., removing duplicates)?
+        How many did you have before?
+    R:
+
+
+    Q: Why do you think PortScan is the most affected class after dropping the duplicates?
+    R: Probably because the port was the only column which changed
+
+
+    Q: Are the classes now balanced?
+    R: No, PortScan is now less represented, while before was BruteForce
+
+
+Task 4 - The Impact of The Loss function
+    Now repeat the training process with the best architecture found in the previous step
+    Q: How does the performance change? Can you still classify the rarest class?
+    R: It struggles to correctly classify PortScan. The performances for that class decrease. For What
+        concerns the others, they almost unchanged.
+
+    Q: Which partition do you use to estimate the class weights?
+    R: y_train
+
+    Now, repeat the training process with the new loss:
+    Q: How does the performance change per class and overall? In particular, how does the
+        accuracy change? How does the f1 score change?
+    R: The precision of PortScan is bad, other metrics are quite good. F1-score of PortScan is not very good.
+        Both F1-score and precision values are bad due the presence of false positives.
+        Train accuracy is a bit lower than before.
+
+
+ Task 5 - Deep Neural Network
+    Q: Plot and analyze the losses. Do the models converge?
+    R: Yes, they do
+
+    Q: Calculate the performance in the validation set and identify the best-performing architecture. 
+        How do you select one?
+    R: 5b, we choose it basing on all the metrics
+
+    Q: Evaluate and report the performance of the best model in the test set.
+    R: 
+
+    Use the best hyperparameter identified in the previous step and experiment with different
+    batch sizes. In particular, use as batch size: {4, 64, 256, 1024}.
+    Q: Does performance change? And why? Report the validation results.
+    R: Batch size of 4: the performances are the highest, also for the minority class, comoparing with
+                        those of the other run with other batch sizes.
+       Batch size of 64: the run above are done using batches of 64.
+       Batch size of 256: Worst than 64
+       Batch size of 1024: Garbage
+
+    Q: How long does it take to train the models depending on the batch size? And why?
+    R: The run using batch size of 4 is the longest and it takes around 3 minutes, the other ones are faster
+         since the batch sizes are bigger.
+
+    The evaluated optimizers are: Stochastic Gradient Descent (SGD), SGD with Momentum
+    (0.1, 0.5, 0.9) and AdamW.
+    Q: Is there a difference in the trend of the loss functions?
+    R: Generally all of those have worst performances than AdamW. SWG with a Momentum of 0.9 is a bit better
+
+    Q: How long does it take to train the models with the different optimizers? And why?
+    R: 
+
+    Now, focus on the architecture with the best optimizer.
+    Q: Evaluate the effects of the different learning rates and epochs. Report the test results for
+    the best model.
+    R: number of epochs = 200; LR =0.002  -> Garbage
+        number of epochs = 200; LR =0.001  -> Bit better
+        number of epochs = 300; LR =0.0005  -> It starts to diverge from 200/250 epochs
