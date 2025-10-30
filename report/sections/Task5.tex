@@ -1,0 +1,63 @@
+\section{Deep Neural Network}
+This section analyzes the impact of the different hyperparameters in Deep Learning architectures, training the models using the dataset pre-processed in Task 3.
+
+\subsection{Design the first Deep Learning}
+In this task, we designed six different architectures, which differ for the number of hidden layers and of neurons per layer, summarized in \cref{tab:metrics_5.1}. The input and output layers are not included in the table, since their value is constant in all architectures and related to the number of features in input (i.e., 16) and of possible classes (i.e., 4), as already described in the previous tasks.
+
+\begin{table}
+\scriptsize
+  \centering
+	\caption{Architectures designed in Task 5.1 and their performance.}
+	\label{tab:metrics_5.1}
+	\begin{tabular}{cclSSSSS}
+	\toprule
+	{Model} & {Layers} 	  & {\# Neurons}  			& {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} \\ \midrule
+	3a 		& {3}         & {\{8,16,8\}}      	& {0.9437}    & {0.96} 	& 		{0.87} 	& 		{0.92}	& {0.00}	\\
+	3b 		& {3}         & {\{16,32,16\}}    	& {0.9570}    & {0.97} 	& 		{0.94} 	& 		{0.93}	& {0.19}	\\
+	4a 		& {4}         & {\{32,16,4,8\}}  	& {0.9519}    & {0.97} 	& 		{0.89} 	& 		{0.94}	& {0.00} 	\\
+	4b 		& {4}         & {\{8,16,8,32\}}  	& {0.9526}    & {0.97} 	& 		{0.90} 	& 		{0.93}	& {0.29} 	\\
+	5a 		& {5}         & {\{16,2,8,4,32\}}   & {0.9428}    & {0.96} 	& 		{0.85} 	& 		{0.91}	& {0.00} 	\\
+	5b 		& {5}         & {\{16,32,8,16,32\}} & {0.9593}    & {0.98}  &  		{0.94} 	& 		{0.94} 	& {0.41}	\\
+	\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}
+	\centering
+    \subfloat[][{Train and validation loss.}\label{fig:Loss_5b_5.1}]
+	{\includegraphics[width=.45\linewidth]{img/5.1-Loss_5b.png}} \quad
+	\subfloat[][{Confusion matrix on the text set.}\label{fig:CM_test_5b_5.1}]
+	{\includegraphics[width=.31\linewidth]{img/5.1-CM_test_5b.png}} \\
+  	\caption{Graphs about the best model (model 5b).}{}
+\end{figure}
+
+\paragraph{Evaluation of the loss} First, we train the models using the training set, and we analyze the training and validation losses. As illustrative example, \cref{fig:Loss_5b_5.1} shows the training and validation loss for model 5b, (later identified as the best model), but all models have similar curves. Both losses decrease significantly in the first 5 epochs, while the descent is softer after 20 epochs. Training and validation losses are close at the end of the training process, meaning that all models converge and that overfitting doesn't occur. However, each model reaches different loss values and follows a slightly different trend. At 50 epochs, model 5a has the highest validation loss ($\approx0.18$), while model 5b the lowest ($\approx0.12$). Moreover, for most models this descent is smooth, while for model 5b the line representing the validation loss swings a little, especially between epoch 20 and 35.
+
+\paragraph{Selection of the best model} To select the best model, we look at accuracy and at per-class metrics on the validation set for each model. \Cref{tab:metrics_5.1} summarizes the accuracy and the f-1 score for each model. Four models have an accuracy between $0.95$ and $0.96$: the one reaching the highest value is model 5b ($\approx 0.96$). From the f-1 scores, we notice that all models are performing very well on the majority class (\verb|Benign|), and that they are quite able in recognizing \verb|Brute Force| and \verb|Dos Hulk| attacks. However, models 3a, 4a and 5a are completely unable to correctly classify the minority class (\verb|Port Scan|): increasing the number of layers does not imply better performance. In general, NN with more neurons per layer perform better on the minority class. Model 5b reaches the highest f-1 score, and correctly classifies more than \SI{40}{\percent} samples of this class: hence, we choose as best model 5b.
+
+\paragraph{Performance on the test set of the best model} Model 5b reaches an accuracy of \SI{95.77}{\percent} on the test set, meaning that it is able to generalize well on unseen data. As shown in \cref{fig:CM_test_5b_5.1}, the model is good in classify the majority class (\verb|Benign|) and the \verb|Brute Force| samples, while $\approx$~\SI{10}{\percent} of \verb|DoS Hulk| samples are classified as benign. The model struggles on the minority class (\verb|Port Scan|): two thirds of these flows are classified as benign ($recall=0.32$), potentially leading to undetected attacks. The model also misclassifies some benign and brute force flows as part of the port scan attack ($precision=0.36$).
+
+\subsection{The impact of Batch Size}
+This section analyzes the impact of the batch size on the performance of the best model chosen in Task 5.1 (model 5b).
+
+\paragraph{Performance on the validation set} \Cref{tab:batchsize_5.2} summarizes the performance on the validation set obtained by the model using the different batch sizes. In particular, the model trained using mini-batches of 4 samples is the one reaching the highest accuracy ($\approx \SI{97}{\percent}$) and per-class f-1 scores on the validation set, being able to correctly classify the \SI{80}{\percent} of samples of the minority class. The model trained using mini-batches of 64 samples has also an accuracy higher than \SI{96}{\percent}, but it is less able of identifying \verb|Port Scan| samples, while it performs well on the other classes. The models trained using bigger batches have a precision and recall of 0 on the minority class, since in every batch there are few of its samples. In fact, using smaller batches introduces more randomness, which may help the model generalize better, also on the minority class.
+
+\paragraph{Evaluation of the training time}
+\begin{table}
+\scriptsize
+  \centering
+	\caption{Performance depending on the batch size in Task 5.2.}
+	\label{tab:batchsize_5.2}
+	\begin{tabular}{cSSSSSS}
+	\toprule
+	{Batch size} & {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} & {Time [\si{second}]}\\ \midrule
+	{4}     	& {0.9692}    & {0.98} 	& 		{0.94} 	& 		{0.94}	& {0.88} 	& {78.74}	\\
+	{64} 		& {0.9635}    & {0.98} 	& 		{0.94} 	& 		{0.94}	& {0.60}	& {8.51}	\\
+	{256} 	& {0.9541}    & {0.97} 	& 		{0.91} 	& 		{0.93}	& {0.00}	& {4.59} 	\\
+	{1024} 	& {0.9390}    & {0.96} 	& 		{0.83} 	& 		{0.92}	& {0.00}	& {3.88} 	\\
+	\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{The impact of the Optimizer}
+

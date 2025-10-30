@@ -3,7 +3,7 @@ Task 1- data processing
     R: From 31502 to 19393
 
     We drop infinite since there are few of those, duplicates and NaN entries
-    Split the dataset to extract a training, validation and test sets (60%, 20%, 20%). 
+    Split the dataset to extract a training, validation and test sets (60%, 20%, 20%).
     Remember to set the seeds if you want reproducibility.
     From the print we also can see the split is balanced among the classes. To look for outliers we use
     histogram and describe() method. There are outliers almost on all the features
@@ -13,7 +13,7 @@ Task 1- data processing
         to check the standardization gone well. The mean is near to 0 and the std near to 1.
 
 Task 2 - Shallow Neural Network
-    Read data form processed data (done before), swith to GPU and trasform data to tensors. 
+    Read data form processed data (done before), swith to GPU and trasform data to tensors.
     Creation of the three neural network as explained on the track. Defined the model (linear) with input,
     hidden and output, optimizer and loss function (CrossEntropy).
     Plot of accuracy and other metrics
@@ -26,7 +26,7 @@ Task 2 - Shallow Neural Network
         The best one is so the second model with 64 neurons.
 
     Q: How do you select the best model across epochs?
-    R: 
+    R:
 
     Q: Focus and report the classification reports of the validation set of the three models.
         How is the performance of the validation reports across the different classes? Is the
@@ -38,7 +38,7 @@ Task 2 - Shallow Neural Network
     Q: Now, focus on the best model you chose. Consider the classification report on the test set
         and compare it with respect to the one of the validation set. Is the performance similar?
         I.e., does the model generalize?
-    R: 
+    R:
 
 
     Now we add an activation function (ReLU).
@@ -61,8 +61,8 @@ Task 3 - The Impact of Specific Features
         does the performance change? How does it change? Why?
     R: To do it we take the X_test not standardized, we replace the port 80 with port 8080, where y_test == 1
      (Brute Force) from our encoder and then we standardized it again (X_test_mod_std).
-        The performance are  
-    
+        The performance are
+
     Now remove the feature port from the original dataset (use this dataset from now on for the
     entire lab) and repeat all preprocessing steps.
 
@@ -100,12 +100,12 @@ Task 4 - The Impact of The Loss function
     Q: Plot and analyze the losses. Do the models converge?
     R: Yes, they do
 
-    Q: Calculate the performance in the validation set and identify the best-performing architecture. 
+    Q: Calculate the performance in the validation set and identify the best-performing architecture.
         How do you select one?
     R: 5b, we choose it basing on all the metrics
 
     Q: Evaluate and report the performance of the best model in the test set.
-    R: 
+    R:
 
     Use the best hyperparameter identified in the previous step and experiment with different
     batch sizes. In particular, use as batch size: {4, 64, 256, 1024}.
@@ -126,7 +126,7 @@ Task 4 - The Impact of The Loss function
     R: Generally all of those have worst performances than AdamW. SWG with a Momentum of 0.9 is a bit better
 
     Q: How long does it take to train the models with the different optimizers? And why?
-    R: 
+    R:
 
     Now, focus on the architecture with the best optimizer.
     Q: Evaluate the effects of the different learning rates and epochs. Report the test results for

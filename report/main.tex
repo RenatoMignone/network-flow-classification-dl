@@ -1,276 +1,56 @@
-% =============================================================================
-% LABORATORY 1 REPORT - MAIN DOCUMENT
-% =============================================================================
-% Authors: Renato Mignone, Claudia Sanna, Chiara Iorio
-% Institution: Politecnico di Torino
-% Course: AI and Cybersecurity
-% =============================================================================
+\documentclass[9pt]{article}
+% Smaller margins using geometry
+\usepackage[a4paper, margin=1in]{geometry} % Try margin=0.75in for even tighter layout
 
-% =============================================================================
-% DOCUMENT CLASS CONFIGURATION
-% =============================================================================
-% Use the ACM large 1-column format class from your template directory
-\documentclass[acmlarge]{template/column-format-template/acmart}
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{setspace}
+\usepackage{lmodern}
+\usepackage{microtype}
 
-% =============================================================================
-% PACKAGE IMPORTS
-% =============================================================================
+\usepackage{amsmath}
+\usepackage{steinmetz}
+\usepackage{listings}
 
-% --- Graphics and Visual Elements ---
-\usepackage{graphicx}     % For including graphics
-\usepackage{xcolor}       % For colors
-\usepackage{subcaption}   % For subfigures and subtables
+\usepackage{upgreek}
 
-% --- Math and Algorithms ---
-\usepackage{amsmath}      % For advanced math formatting
-\usepackage{algorithm}    % For algorithm pseudocode
-\usepackage{algorithmic}  % For algorithm pseudocode
+\usepackage{siunitx}
+\usepackage{nicefrac}
+\usepackage{multirow}
+\usepackage{booktabs}
 
-% --- Tables and Lists ---
-\usepackage{booktabs}     % For professional tables
-\usepackage{enumitem}     % For customizing list formatting and styles
+\usepackage{cleveref}
+\crefformat{section}{#2\S#1#3}
+\Crefname{figure}{Fig.}{Fig.}
 
-% --- Code and Text Formatting ---
-\usepackage{listings}     % For code listings and snippets
-\usepackage{titlesec}     % For custom section formatting
-\usepackage{url}          % For URLs in bibliography
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.16}
 
-% --- Navigation and References ---
-\usepackage{hyperref}     % For links and references (load last)
+\usepackage{caption}
+\captionsetup[table]{position=bottom}
+\usepackage{subcaption}
+\usepackage{csvsimple}
 
-% =============================================================================
-% CUSTOM SETTINGS AND CONFIGURATIONS
-% =============================================================================
+\newcommand{\placeholder}{\textcolor{red}{[PLACEHOLDER]~}}
+\newcommand{\todo}{\textcolor{red}{[TODO]:~}}
 
-% --- Code Listings Configuration ---
-\lstset{
-    language=Python,                    % Sets the programming language for syntax highlighting
-    basicstyle=\footnotesize\ttfamily,  % Sets the font style and size for the code
-    keywordstyle=\color{blue},          % Style applied to keywords (e.g., "def", "import")
-    commentstyle=\color{gray},          % Style applied to comments (e.g., lines starting with "#")
-    stringstyle=\color{red},            % Style applied to strings (e.g., text within quotes)
-    % backgroundcolor=\color{gray!10},  % Background color for the code block (light gray in this case)
-    % numbers=left,                     % Displays line numbers on the left side of the code block
-    % numberstyle=\tiny,                % Font size/style for line numbers
-    % stepnumber=1,                     % Line number increment (e.g., every 1 line gets a number)
-    % numbersep=5pt,                    % Distance between the line numbers and the code
-    linewidth=0.95\linewidth,           % Code block occupies 95% of text width
-    xleftmargin=-20pt,                  % Moves the listing 20pt closer to the left margin
-    xrightmargin=5pt,                   % Optional: Adds extra padding on the right
-    breaklines=true,                    % Automatically breaks long lines to fit within the page width
-    captionpos=b,                       % Places the caption below the code block
-    abovecaptionskip=5pt,               % Adjusts the space above the caption to 5pt
-    belowcaptionskip=8pt,               % Adjusts the space below the caption to 8pt
-}
+\title{Project 1: Introduction to Deep Learning\\Group 2}
 
-% --- Hyperref Configuration ---
-% FIXME: update and fix hyperref settings for final version
-\hypersetup{
-    colorlinks=false,            % Disable colored links (use borders instead)
-    linkbordercolor=1 0 0,       % Red border around internal links
-    citebordercolor=0 1 0,       % Green border around citations
-    urlbordercolor=0 1 1,        % Cyan border around URLs
-    filebordercolor=0 .5 .5,     % Teal border around file links
-    pdfpagemode=UseOutlines,     % Open the PDF with bookmarks visible
-}
-
-% --- Custom Commands ---
-\newcommand{\cooltext}[1]{%
-  \texttt{\colorbox{gray!15}{\textcolor{black}{#1}}}%
-}
-
-% --- List Formatting Configuration ---
-% Configure bullet points with customized size
-\setlist[itemize,1]{label={\Large\textbullet}} % First level: larger bullet point
-\setlist[itemize,2]{label={\Large\textbullet}, leftmargin=2em} % Second level: larger bullet point and indented by 2em
-
-% =============================================================================
-% ACM TEMPLATE CUSTOMIZATION
-% =============================================================================
-
-% --- Remove ACM-specific Elements ---
-\setcopyright{none} % Disable copyright
-\makeatletter
-\@printpermissionfalse
-\@printcopyrightfalse
-\@acmownedfalse
-\makeatother
-
-% Remove ACM reference format
-\settopmatter{printacmref=false}
-\renewcommand\footnotetextcopyrightpermission[1]{}
-
-% --- Page Style ---
-\pagestyle{plain}
-
-% --- BibTeX Command Definition ---
-% TODO: verify if this is needed for final document
-\AtBeginDocument{%
-  \providecommand\BibTeX{{%
-    Bib\TeX}}}
-
-% =============================================================================
-% FUTURE CONFIGURATION OPTIONS
-% =============================================================================
-
-% --- Path Configuration ---
-\newcommand{\sectionspath}{sections/}   % Path to sections directory
-\newcommand{\appendixpath}{appendix/}   % Path to appendix directory
-\newcommand{\imagespath}{images/}       % Path to images directory
-\newcommand{\bibliopath}{bibliography/} % Path to bibliography directory
-
-% --- Custom Section Title Formatting ---
-% TODO: uncomment if custom section formatting is desired
-% \titleformat{\section}
-%   {\LARGE}                      % Large, not bold
-%   {\thesection}                 % Section number
-%   {0.5em}                       % Space between number and title
-%   {}                            % Code before title body
-
-% --- Custom Subsection Title Formatting ---
-% TODO: uncomment if custom subsection formatting is desired
-% \titleformat{\subsection}
-%   {\Large}                      % Large (but smaller than section), not bold
-%   {\thesubsection}              % Subsection number
-%   {0.5em}                       % Space between number and title
-%   {}                            % Code before title body
-
-% --- Section Spacing Adjustments ---
-% TODO: uncomment if custom spacing is needed
-% \titlespacing*{\section}{0pt}{2.5ex plus 1ex minus .2ex}{1.5ex plus .2ex}
-% \titlespacing*{\subsection}{0pt}{2.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
-
-% =============================================================================
-% DOCUMENT CONTENT
-% =============================================================================
+\author{Chiara Iorio - s343732, Renato Mignone - s$\textless$matricola$\textgreater$, \\ Claudia Sanna - s$\textless$matricola$\textgreater$}
+\date{}
 
 \begin{document}
 
-% =============================================================================
-% DOCUMENT METADATA
-% =============================================================================
-
-% --- Title ---
-\title{Laboratory 1 Report}
-
-% --- Author Information ---
-\author{Chiara Iorio}
-\authornote{The authors collaborated closely in developing this project.}
-\email{chiara.iorio@studenti.polito.it}
-\affiliation{%
-  \institution{Politecnico di Torino}
-  \city{Turin}
-  \country{Italy}
-}
-
-\author{Renato Mignone}
-\authornotemark[1]
-\email{renato.mignone@studenti.polito.it}
-\affiliation{%
-  \institution{Politecnico di Torino}
-  \city{Turin}
-  \country{Italy}
-}
-
-\author{Claudia Sanna}
-\authornotemark[1]
-\email{claudia.sanna@studenti.polito.it}
-\affiliation{%
-  \institution{Politecnico di Torino}
-  \city{Turin}
-  \country{Italy}
-}
-
-% --- Header Information ---
-\renewcommand{\shortauthors}{Iorio, Mignone and Sanna }
-
-% =============================================================================
-% ACM CCS CONCEPTS
-% =============================================================================
-% FIXME: update and verify CCS concepts for each report
-
-\begin{CCSXML}
-<ccs2012>
-   <concept>
-       <concept_id>10010147.10010257.10010321.10010337</concept_id>
-       <concept_desc>Computing methodologies~Supervised learning by classification</concept_desc>
-       <concept_significance>500</concept_significance>
-   </concept>
-   <concept>
-       <concept_id>10010147.10010257.10010321.10010335</concept_id>
-       <concept_desc>Computing methodologies~Unsupervised learning</concept_desc>
-       <concept_significance>500</concept_significance>
-   </concept>
-   <concept>
-       <concept_id>10010147.10010257.10010339</concept_id>
-       <concept_desc>Computing methodologies~Natural language processing</concept_desc>
-       <concept_significance>400</concept_significance>
-   </concept>
-   <concept>
-       <concept_id>10010147.10010257.10010236</concept_id>
-       <concept_desc>Computing methodologies~Machine learning</concept_desc>
-       <concept_significance>400</concept_significance>
-   </concept>
-   <concept>
-       <concept_id>10010147.10010528.10010531</concept_id>
-       <concept_desc>Computing methodologies~Machine learning approaches</concept_desc>
-       <concept_significance>300</concept_significance>
-   </concept>
-   <concept>
-       <concept_id>10002978.10003006.10011634</concept_id>
-       <concept_desc>Security and privacy~Intrusion detection systems</concept_desc>
-       <concept_significance>200</concept_significance>
-   </concept>
-</ccs2012>
-\end{CCSXML}
-
-% FIXME: update and verify CCS descriptions for each report
-\ccsdesc[500]{Computing methodologies~Supervised learning by classification}
-\ccsdesc[500]{Computing methodologies~Unsupervised learning}
-\ccsdesc[400]{Computing methodologies~Natural language processing}
-\ccsdesc[400]{Computing methodologies~Machine learning}
-\ccsdesc[300]{Computing methodologies~Machine learning approaches}
-\ccsdesc[200]{Security and privacy~Intrusion detection systems}
-
-% --- Keywords ---
-% FIXME: update and verify keywords for each report
-\keywords{Machine learning, supervised learning, unsupervised learning, language models, text classification, clustering, intent classification, SSH shell attacks, security log analysis}
-
-% =============================================================================
-% DOCUMENT STRUCTURE
-% =============================================================================
-
-% --- Abstract ---
-\input{\sectionspath abstract}
-
-% --- Title Page ---
 \maketitle
 
-% --- Table of Contents ---
-% TODO: verify if ToC is needed for final document
-\setcounter{tocdepth}{1}
-\tableofcontents
-
-% --- Main Content Sections ---
-\input{\sectionspath introduction}
-\input{\sectionspath conclusion}
-
-% --- Appendix ---
-\clearpage
-\appendix
-\input{\appendixpath appendix}
-
-% =============================================================================
-% BIBLIOGRAPHY
-% =============================================================================
-% TODO: verify bibliography configuration for final document
-
-\nocite{*} % Include all references from the .bib file
-\bibliographystyle{template/ACM-Reference-Format}
-\bibliography{\bibliopath references}
-
-% =============================================================================
-% END OF DOCUMENT
-% =============================================================================
+\input{sections/Task1.tex}
+\input{sections/Task2.tex}
+\input{sections/Task3.tex}
+\input{sections/Task4.tex}
+\input{sections/Task5.tex}
+\input{sections/Task6.tex}
 
 \end{document}
