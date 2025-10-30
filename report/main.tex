@@ -37,6 +37,14 @@
 \newcommand{\placeholder}{\textcolor{red}{[PLACEHOLDER]~}}
 \newcommand{\todo}{\textcolor{red}{[TODO]:~}}
 
+% reduce space between paragraphs
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+                                    {1.5ex \@plus1ex \@minus.2ex}%
+                                    {-1em}%
+                                    {\normalfont\normalsize\bfseries}}
+\makeatother
+
 \title{Project 1: Introduction to Deep Learning\\Group 2}
 
 \author{Chiara Iorio - s343732, Renato Mignone - s$\textless$matricola$\textgreater$, \\ Claudia Sanna - s$\textless$matricola$\textgreater$}
