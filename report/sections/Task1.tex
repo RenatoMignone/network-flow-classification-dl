@@ -11,9 +11,9 @@ The first preprocessing step involves removing missing values (NaN) and duplicat
 \begin{figure}
 	\centering
     \subfloat[][{Class distribution in original dataset.}\label{fig:class_original_1.1}]
-	{\includegraphics[width=.45\linewidth]{img/Task1/Task1_class_distribution_original.png}} \quad
+	{\includegraphics[width=.48\linewidth]{img/Task1/Task1_class_distribution_original.png}} \quad
 	\subfloat[][{Class distribution after preprocessing.}\label{fig:class_after_1.1}]
-	{\includegraphics[width=.45\linewidth]{img/Task1/Task1_class_distribution_after_preprocessing.png}}
+	{\includegraphics[width=.48\linewidth]{img/Task1/Task1_class_distribution_after_preprocessing.png}}
   	\caption{Class distribution before and after data preprocessing.}\label{fig:class_distribution_1.1}
 \end{figure}
 
@@ -25,8 +25,5 @@ After partitioning, we analyzed feature distributions to detect outliers and sel
 
 \paragraph{Outlier analysis} The analysis revealed outliers in almost all features. Features such as \verb|Flow Duration|, \verb|Flow Bytes/s|, and \verb|Total Fwd Packets| exhibited long-tailed distributions with extreme values, characteristic of network traffic data where certain flows (e.g., large file transfers) have significantly different characteristics.
 
-\paragraph{Normalization strategy} We applied standardization using \verb|StandardScaler| to transform each feature to zero mean and unit variance:
-\[
-x_{std} = \frac{x - \mu}{\sigma}
-\]
-where $\mu$ and $\sigma$ are the mean and standard deviation computed on the training set. Standardization was chosen over min-max scaling because it is more suitable for neural networks using gradient descent, does not compress values into a narrow range when outliers are present, and does not assume a fixed range for features. The scaler was fit only on the training set to prevent data leakage, with the same transformation applied to validation and test sets.
+\paragraph{Normalization strategy} We applied standardization using \verb|StandardScaler| to transform each feature to zero mean and unit variance. 
+Standardization was chosen over min-max scaling because it is more suitable for neural networks using gradient descent, does not compress values into a narrow range when outliers are present, and does not assume a fixed range for features. The scaler was fit only on the training set to prevent data leakage, with the same transformation applied to validation and test sets.
