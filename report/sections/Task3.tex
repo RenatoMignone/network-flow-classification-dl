@@ -1,1 +1,57 @@
 \section{The impact of Specific Features}
+This section investigates the bias introduced by the \texttt{Destination Port} feature and the impact of removing it from the dataset used in the previous tasks.
+
+\subsection{Stress-testing the port assumption}\label{sec:task_3.1}
+During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset used destination port~80. To verify whether the trained network relied on this artefact, we modified the test split by replacing port~80 with~8080 for all \verb|Brute Force| samples and we re-ran inference with the best model selected in Task~2 (64 neurons with ReLU).
+
+\begin{table}[h]
+\scriptsize
+	\centering
+	\caption{Impact of forcing \texttt{Brute Force} flows to port~8080.}
+	\label{tab:task3_portswap}
+	\begin{tabular}{lccc}
+			oprule
+	Scenario & Accuracy & F$_1$ (Brute Force) & Recall (Brute Force) \\
+	\midrule
+	Original test set & \SI{95.39}{\percent} & 0.86 & 0.94 \\
+	Port 80 $\rightarrow$ 8080 & \SI{91.09}{\percent} & 0.08 & 0.05 \\
+	\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{Model behaviour} As summarised in \cref{tab:task3_portswap}, the overall accuracy drops by more than \SI{4}{\percent} and the \verb|Brute Force| recall collapses to \SI{5}{\percent}. All other classes remain substantially unaffected. Hence the classifier exploits the deterministic mapping between the minority class and port~80, rather than learning signature-level patterns.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.9\linewidth]{img/Task3/Task3_port_modification_comparison.png}
+	\caption{Confusion matrices on the original and port-swapped test sets for the best shallow network.}
+	\label{fig:task3_portswap_cm}
+\end{figure}
+
+\paragraph{Interpretation} The loss of recall is caused by the extreme class imbalance (only~285 \verb|Brute Force| samples in the test set before the modification) and the presence of an easy shortcut. The confusion-matrix comparison in \cref{fig:task3_portswap_cm} shows that almost every modified attack is now predicted as \verb|Benign|, confirming that the feature bias undermines generalisation.
+
+\subsection{Dataset rebuilt without the port feature}\label{sec:task_3.2}
+To avoid this shortcut we removed \texttt{Destination Port} from the raw CSV and repeated the preprocessing pipeline (duplicate removal, NaN and infinite filtering, standardisation and stratified splits). The removal increases the number of duplicated rows because flows that differed only by their port now become identical and are collapsed during deduplication. The resulting class distribution is shown in \cref{tab:task3_classbalance}.
+
+\begin{table}[h]
+\scriptsize
+	\centering
+	\caption{Class counts before and after removing \texttt{Destination Port}.}
+	\label{tab:task3_classbalance}
+	\begin{tabular}{lcc}
+			oprule
+	Class & With port & Without port \\
+	\midrule
+	\verb|Benign| & 19242 & 16889 \\
+	\verb|Brute Force| & 1427 & 1427 \\
+	\verb|DoS Hulk| & 3868 & 3868 \\
+	\verb|Port Scan| & 4849 & 285 \\
+	\midrule
+	Total & 29386 & 22469 \\
+	\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{Class composition} The \verb|Port Scan| class is the most affected: many flows differed only by their destination port, therefore the deduplication step removes almost all of them once that feature is dropped. \verb|Brute Force| and \verb|DoS Hulk| retain the same volume, while \verb|Benign| decreases moderately.
+
+\paragraph{Discussion} Despite the reduction, the dataset is still highly imbalanced. After stratified splitting we obtain 171, 57 and 57 \verb|Port Scan| samples in the training, validation and test sets respectively, compared to about 10.1k benign flows in the training split. Nevertheless, the new representation forces the models trained in Task~4 and beyond to rely on timing- and size-based statistics instead of a single categorical shortcut, yielding a more realistic setting for intrusion-detection experiments.
