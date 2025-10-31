@@ -1,1 +1,16 @@
 \section{Overfitting and Regularization}
+This section analyzes the Deep Learning Neural Network architecture given and regularization techniques, training
+the models using the dataset pre-processed in Task 3.
+
+\paragraph{Evaluation of the loss} \Cref{fig:loss_6.1} shows the training and validation losses during the training process. In particular, we see that the two curves are close, meaning that overfitting does not occur. Moreover, the accuracy and per-class metrics are consistent between training, validation and test sets, indicating that the model is able to generalize on unseen data and not excessively tailored on the training set.
+
+\begin{figure}
+	\centering
+    \subfloat[][{Training and validation losses for the original model.}\label{fig:loss_6.1}]
+	{\includegraphics[width=.48\linewidth]{img/Task6/6.1-Loss.png}} \quad
+    \subfloat[][{Training and validation losses for the original model.}\label{fig:Loss_lr_5.3}]
+	{\includegraphics[width=.48\linewidth]{img/Task6/6.1-Loss.png}} \quad
+  	\caption{Training and validation losses for Task 6.}{}
+\end{figure}
+
+\paragraph{Regularization techniques}
