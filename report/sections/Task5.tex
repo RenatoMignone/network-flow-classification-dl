@@ -61,8 +61,19 @@ This section analyzes the impact of the batch size on the performance of the bes
 
 \subsection{The impact of the Optimizer}
 This section analyzes the impact of the optimizer on the performance of the best model chosen in \cref{sec:task_5.2}.
-\paragraph{Evaluation of the loss}
-\paragraph{Evaluation of the training time}
+\paragraph{Evaluation of the loss} \Cref{fig:Loss_optm_5.3} shows the trend of the validation losses for the models trained using different optimizers; the training losses follow similar curves. At the end of the training process, almost all models reach a validation loss of $\approx 0.7$: only with AdamW optimizer the model has a lower loss (\num{0.12}). With SGD and SGD with a low momentum, the loss decreases mostly in the first 20 epochs, then it slows down: the model is probably stuck in a local minimum. With higher momentum values, the initial improvement occurs in less epochs, and we see that at about 45 epochs the loss starts decreasing more significantly again (suggesting under-fitting). With AdamW optimizer, we notice a faster convergence to a low value of loss, leading to the high performance already comment on in the previous sections. With the other optimizers, all models reach an accuracy of \SI{75}{\percent} on the validation set, tending to classify all samples as \verb|Benign|.
+
+\begin{figure}
+	\centering
+    \subfloat[][{Validation loss for the different optimizers.}\label{fig:Loss_optm_5.3}]
+	{\includegraphics[width=.45\linewidth]{img/5.3-Val_loss.png}} \quad
+    \subfloat[][{Validation loss for the different optimizers.}\label{fig:Loss_optm_5.31}]
+	{\includegraphics[width=.45\linewidth]{img/5.3-Val_loss.png}} \quad
+  	\caption{Validation losses.}{}
+\end{figure}
+
+\paragraph{Evaluation of the training time} The training process for the models using SGD and SGD with momentum takes $\approx$ \SI{6}{\second} (SGD tends to be slightly faster than SGD with momentum), while with AdamW almost \SI{9}{\second}. In SGD, each step is computationally fast, since it uses a fixed learning rate (or one with a predefined schedule) for all parameters, even though it requires more epochs to converge. In SGD with momentum, each epoch is slightly longer due to the usage of momentum, but it may help escape from local minima. AdamW requires more computations for each epoch, but allows better and faster (in terms of epochs) convergence. Hence, the best architecture is the one with AdamW optimizer.
+
 \paragraph{Evaluation of the learning rate and number of epochs}
 
 
