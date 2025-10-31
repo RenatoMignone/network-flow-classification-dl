@@ -4,7 +4,7 @@ This section analyzes the impact of the different hyperparameters in Deep Learni
 \subsection{Design the first Deep Learning}\label{sec:task_5.1}
 In this task, we designed six different architectures, which differ for the number of hidden layers and of neurons per layer, summarized in \cref{tab:metrics_5.1}. The input and output layers are not included in the table, since their value is constant in all architectures and related to the number of features in input (i.e., 16) and of possible classes (i.e., 4), as already described in the previous tasks.
 
-\begin{table}[h]
+\begin{table}
 \scriptsize
   \centering
 	\caption{Architectures designed in Task 5.1 and their performance.}
@@ -22,7 +22,7 @@ In this task, we designed six different architectures, which differ for the numb
 	\end{tabular}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}
 	\centering
     \subfloat[][{Train and validation loss.}\label{fig:Loss_5b_5.1}]
 	{\includegraphics[width=.45\linewidth]{img/5.1-Loss_5b.png}} \quad
@@ -43,7 +43,7 @@ This section analyzes the impact of the batch size on the performance of the bes
 \paragraph{Performance on the validation set} \Cref{tab:batchsize_5.2} summarizes the performance on the validation set obtained by the model using the different batch sizes. In particular, the model trained using mini-batches of 4 samples is the one reaching the highest accuracy ($\approx \SI{97}{\percent}$) and per-class f-1 scores on the validation set, being able to correctly classify the \SI{80}{\percent} of samples of the minority class. The model trained using mini-batches of 64 samples has also an accuracy higher than \SI{96}{\percent}, but it is less able of identifying \verb|Port Scan| samples, while it performs well on the other classes. The models trained using bigger batches have a null precision and recall on the minority class, since in every batch there are few of its samples. In fact, using very small batches we increase stochasticity in parameter updates, that can help escape shallow local minima, which helps the model generalize better, also on the minority class.
 
 \paragraph{Evaluation of the training time} \Cref{tab:batchsize_5.2} reports also the training time for each model, depending on the batch size. The model using mini-batches of 4 samples needs almost \SI{80}{\second} to complete the training, while with mini-batches of 64 elements this phase is completed in less than \SI{9}{\second}, almost one tenth of the initial one. With bigger mini-batches, the training time decreases, but less drastically than in the previous case. With small mini-batches, weights are updated many times at each epoch: increasing the number of iterations leads to better generalization, but also to an increase in the execution time. Large mini-batches, instead, do not bring a high advantage in terms of time, while we saw a performance decrease. Hence, we still consider as best model the one trained using 64 mini-batches, because it has a good balance between training time and performance.
-\begin{table}[h]
+\begin{table}
 \scriptsize
   \centering
 	\caption{Performance depending on the batch size in Task 5.2.}
@@ -63,7 +63,7 @@ This section analyzes the impact of the batch size on the performance of the bes
 This section analyzes the impact of the optimizer on the performance of the best model chosen in \cref{sec:task_5.2}.
 \paragraph{Evaluation of the loss} \Cref{fig:Loss_optm_5.3} shows the trend of the validation losses for the models trained using different optimizers; the training losses follow similar curves. At the end of the training process, almost all models reach a validation loss of $\approx 0.7$: only with AdamW optimizer the model has a lower loss (\num{0.12}). With SGD and SGD with a low momentum, the loss decreases mostly in the first 20 epochs, then it slows down: the model is probably stuck in a local minimum. With higher momentum values, the initial improvement occurs in less epochs, and we see that at about 45 epochs the loss starts decreasing more significantly again (suggesting under-fitting). With AdamW optimizer, we notice a faster convergence to a low value of loss, leading to the high performance already comment on in the previous sections. With the other optimizers, all models reach an accuracy of \SI{75}{\percent} on the validation set, tending to classify all samples as \verb|Benign|.
 
-\begin{figure}[h]
+\begin{figure}
 	\centering
     \subfloat[][{Validation loss for the different optimizers.}\label{fig:Loss_optm_5.3}]
 	{\includegraphics[width=.45\linewidth]{img/5.3-Val_loss.png}} \quad

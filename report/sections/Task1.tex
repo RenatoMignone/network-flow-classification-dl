@@ -4,11 +4,11 @@ This section describes the preprocessing pipeline applied to the CICIDS2017 data
 \subsection{Data Cleaning}\label{sec:task_1.1}
 The first preprocessing step involves removing missing values (NaN) and duplicate entries from the dataset.
 
-\paragraph{Dataset size reduction} The original dataset contained \textbf{31,507 samples}. After removing duplicates, NaN values and infinite values, the dataset was reduced to \textbf{29,386 samples}, corresponding to approximately \SI{6.7}{\percent} of removed data.
+\paragraph{Dataset size reduction} The original dataset contained 31,507 samples. After removing duplicates, NaN values and infinite values, the dataset was reduced to 29,386 samples, corresponding to approximately \SI{6.7}{\percent} of removed data.
 
 \paragraph{Class distribution analysis} \Cref{fig:class_distribution_1.1} shows the class distribution before and after preprocessing. The dataset exhibits class imbalance, with \verb|Benign| traffic representing the majority class, while \verb|Port Scan| represents the minority class. This imbalance is preserved across all partitions through stratified splitting.
 
-\begin{figure}[h]
+\begin{figure}
 	\centering
     \subfloat[][{Class distribution in original dataset.}\label{fig:class_original_1.1}]
 	{\includegraphics[width=.45\linewidth]{img/Task1/Task1_class_distribution_original.png}} \quad
@@ -25,7 +25,7 @@ After partitioning, we analyzed feature distributions to detect outliers and sel
 
 \paragraph{Outlier analysis} The analysis revealed outliers in almost all features. Features such as \verb|Flow Duration|, \verb|Flow Bytes/s|, and \verb|Total Fwd Packets| exhibited long-tailed distributions with extreme values, characteristic of network traffic data where certain flows (e.g., large file transfers) have significantly different characteristics.
 
-\paragraph{Normalization strategy} We applied \textbf{standardization} using \verb|StandardScaler| to transform each feature to zero mean and unit variance:
+\paragraph{Normalization strategy} We applied standardization using \verb|StandardScaler| to transform each feature to zero mean and unit variance:
 \[
 x_{std} = \frac{x - \mu}{\sigma}
 \]

@@ -4,7 +4,7 @@ This section investigates the bias introduced by the \texttt{Destination Port} f
 \subsection{Stress-testing the port assumption}\label{sec:task_3.1}
 During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset used destination port~80. To verify whether the trained network relied on this artefact, we modified the test split by replacing port~80 with~8080 for all \verb|Brute Force| samples and we re-ran inference with the best model selected in Task~2 (64 neurons with ReLU).
 
-\begin{table}[h]
+\begin{table}
 \scriptsize
 	\centering
 	\caption{Impact of forcing \texttt{Brute Force} flows to port~8080.}
@@ -21,7 +21,7 @@ During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset 
 
 \paragraph{Model behaviour} As summarised in \cref{tab:task3_portswap}, the overall accuracy drops by more than \SI{4}{\percent} and the \verb|Brute Force| recall collapses to \SI{5}{\percent}. All other classes remain substantially unaffected. Hence the classifier exploits the deterministic mapping between the minority class and port~80, rather than learning signature-level patterns.
 
-\begin{figure}[h]
+\begin{figure}
 	\centering
 	\includegraphics[width=0.7\linewidth]{img/Task3/Task3_port_modification_comparison.png}
 	\caption{Confusion matrices on the original and port-swapped test sets for the best shallow network.}
@@ -33,7 +33,7 @@ During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset 
 \subsection{Dataset rebuilt without the port feature}\label{sec:task_3.2}
 To avoid this shortcut we removed \texttt{Destination Port} from the raw CSV and repeated the preprocessing pipeline (duplicate removal, NaN and infinite filtering, standardisation and stratified splits). The removal increases the number of duplicated rows because flows that differed only by their port now become identical and are collapsed during deduplication. The resulting class distribution is shown in \cref{tab:task3_classbalance}.
 
-\begin{table}[h]
+\begin{table}
 \scriptsize
 	\centering
 	\caption{Class counts before and after removing \texttt{Destination Port}.}
