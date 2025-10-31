@@ -3,6 +3,7 @@
 
 # Output dirs
 out/
+report/out/
 
 # Temporary files
 tmp/
