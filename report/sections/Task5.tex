@@ -7,17 +7,17 @@ In this task, we designed six different architectures, which differ for the numb
 \begin{table}
 \scriptsize
   \centering
-	\caption{Architectures designed in Task 5.1 and their performance.}
+	\caption{Architectures designed in Task 5.1 and their performance on the validation set.}
 	\label{tab:metrics_5.1}
-	\begin{tabular}{cclSSSSS}
+	\begin{tabular}{cclS[table-format=1.4]SSSS}
 	\toprule
-	{Model} & {Layers} 	  & {\# Neurons}  			& {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} \\ \midrule
-	3a 		& {3}         & {\{8,16,8\}}      	& {0.9437}    & {0.96} 	& 		{0.87} 	& 		{0.92}	& {0.00}	\\
-	3b 		& {3}         & {\{16,32,16\}}    	& {0.9570}    & {0.97} 	& 		{0.94} 	& 		{0.93}	& {0.19}	\\
-	4a 		& {4}         & {\{32,16,4,8\}}  	& {0.9519}    & {0.97} 	& 		{0.89} 	& 		{0.94}	& {0.00} 	\\
-	4b 		& {4}         & {\{8,16,8,32\}}  	& {0.9526}    & {0.97} 	& 		{0.90} 	& 		{0.93}	& {0.29} 	\\
-	5a 		& {5}         & {\{16,2,8,4,32\}}   & {0.9428}    & {0.96} 	& 		{0.85} 	& 		{0.91}	& {0.00} 	\\
-	5b 		& {5}         & {\{16,32,8,16,32\}} & {0.9593}    & {0.98}  &  		{0.94} 	& 		{0.94} 	& {0.41}	\\
+	{Model} & {Layers} 	  & {\# Neurons}  		& {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} \\ \midrule
+	3a 		& 3         & \{8,16,8\}      		& 0.9437    & 0.96 	& 		0.87 	& 		0.92	& 0.00	\\
+	3b 		& 3         & \{16,32,16\}    		& 0.9570    & 0.97 	& 		0.94 	& 		0.93	& 0.19	\\
+	4a 		& 4         & \{32,16,4,8\}  		& 0.9519    & 0.97 	& 		0.89 	& 		0.94	& 0.00 	\\
+	4b 		& 4         & \{8,16,8,32\}  		& 0.9526    & 0.97 	& 		0.90 	& 		0.93	& 0.29 	\\
+	5a 		& 5         & \{16,2,8,4,32\}   	& 0.9428    & 0.96 	& 		0.85 	& 		0.91	& 0.00 	\\
+	5b 		& 5         & \{16,32,8,16,32\} 	& 0.9593    & 0.98  &  		0.94 	& 		0.94 	& 0.41	\\
 	\bottomrule
 	\end{tabular}
 \end{table}
@@ -26,7 +26,7 @@ In this task, we designed six different architectures, which differ for the numb
 	\centering
     \subfloat[][{Train and validation loss.}\label{fig:loss_5b_5.1}]
 	{\includegraphics[width=.45\linewidth]{img/Task5/5.1-Loss_5b.png}} \quad
-	\subfloat[][{Confusion matrix - text set.}\label{fig:CM_test_5b_5.1}]
+	\subfloat[][{Confusion matrix -- text set.}\label{fig:CM_test_5b_5.1}]
 	{\includegraphics[width=.31\linewidth]{img/Task5/5.1-CM_test_5b.png}} \\
   	\caption{Graphs about the best model (model 5b).}{}
 \end{figure}
@@ -46,15 +46,15 @@ This section analyzes the impact of the batch size on the performance of the bes
 \begin{table}
 \scriptsize
   \centering
-	\caption{Performance depending on the batch size in Task 5.2.}
+	\caption{Performance on the validation set depending on the batch size in Task 5.2.}
 	\label{tab:batchsize_5.2}
-	\begin{tabular}{cSSSSSS}
+	\begin{tabular}{lS[table-format=1.4]SSSSS}
 	\toprule
-	{Batch size} & {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} & {Time [\si{second}]}\\ \midrule
-	{4}     	& {0.9692}    & {0.98} 	& 		{0.94} 	& 		{0.94}	& {0.88} 	& {78.74}	\\
-	{64} 		& {0.9635}    & {0.98} 	& 		{0.94} 	& 		{0.94}	& {0.60}	& {8.51}	\\
-	{256} 	& {0.9541}    & {0.97} 	& 		{0.91} 	& 		{0.93}	& {0.00}	& {4.59} 	\\
-	{1024} 	& {0.9390}    & {0.96} 	& 		{0.83} 	& 		{0.92}	& {0.00}	& {3.88} 	\\
+	{Batch size} & {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} & {Time [\si{\second}]\tablefootnote{Executed on a MacBook Pro, M1, 2020}}\\ \midrule
+	4     	& 0.9692    & 0.98 	& 		0.94 	& 		0.94	& 0.88 	& 78.74	\\
+	64 		& 0.9635    & 0.98 	& 		0.94 	& 		0.94	& 0.60	& 8.51	\\
+	256 	& 0.9541    & 0.97 	& 		0.91 	& 		0.93	& 0.00	& 4.59 	\\
+	1024 	& 0.9390    & 0.96 	& 		0.83 	& 		0.92	& 0.00	& 3.88 	\\
 	\bottomrule
 	\end{tabular}
 \end{table}
@@ -72,7 +72,7 @@ This section analyzes the impact of the optimizer on the performance of the best
   	\caption{Validation losses for Task 5.3.}{}
 \end{figure}
 
-\paragraph{Evaluation of the training time} The training process for the models using SGD and SGD with momentum takes around \SI{6}{\second} (SGD tends to be slightly faster than SGD with momentum), while with AdamW almost \SI{9}{\second}. In SGD, each step is computationally fast, since it uses a fixed learning rate (or one with a predefined schedule) for all parameters, even though it requires more epochs to converge. In SGD with momentum, each epoch is slightly longer due to the usage of momentum, but it may help escape from local minima. AdamW requires more computations for each epoch, but allows better and faster (in terms of epochs) convergence. Hence, the best architecture is the one with AdamW optimizer.
+\paragraph{Evaluation of the training time} The training process~\footnote{Executed on a MacBook Pro, M1, 2020} for the models using SGD and SGD with momentum takes around \SI{6}{\second} (SGD tends to be slightly faster than SGD with momentum), while with AdamW almost \SI{9}{\second}. In SGD, each step is computationally fast, since it uses a fixed learning rate (or one with a predefined schedule) for all parameters, even though it requires more epochs to converge. In SGD with momentum, each epoch is slightly longer due to the usage of momentum, but it may help escape from local minima. AdamW requires more computations for each epoch, but allows better and faster (in terms of epochs) convergence. Hence, the best architecture is the one with AdamW optimizer.
 
 \paragraph{Evaluation of the learning rate and number of epochs} Finally, we repeat the training process using four different learning rates (\num{0.00005}, \num{0.0005}, \num{0.005} and \num{0.05}) and number of epochs (25, 50, 100 and 200). \Cref{fig:loss_lr_5.3} shows the validation loss for 200 epochs using the different learning rates. With a very low learning rate, the descent of the loss is very smooth, while the more we increase this value the noisier the curve becomes. In particular, with the highest learning rate we see big jumps, especially in the first 60 epochs; then the loss remains close to \SI{0.3}. The lowest loss is reached with learning rate of \num{0.005} at 100 epochs, and with \num{0.0005} at 200 epochs.
 
@@ -85,13 +85,13 @@ From this discussion, we deduce that the best model is the one with learning rat
   \centering
 	\caption{Classification report on the test set for the best model (learning rate of \num{0.0005} and 200 epochs).}
 	\label{tab:metrics_5.3}
-	\begin{tabular}{lSSSS}
+	\begin{tabular}{lSSSS[table-format=4.0]}
 	\toprule
 	{Class} & {Precision} & {Recall} & {F1-score} & {Support} \\ \midrule
-	Benign 		& {0.97} & {0.99} & {0.98} & {3848} \\
-	Brute Force & {0.92} & {0.95} & {0.94} & {286} \\
-	DoS Hulk 	& {0.98} & {0.91} & {0.95} & {773} \\
-	PortScan 	& {1.00} & {0.79} & {0.88} & {57} \\
+	Benign 		& 0.97 & 0.99 & 0.98 & 3848 \\
+	Brute Force & 0.92 & 0.95 & 0.94 & 286 \\
+	DoS Hulk 	& 0.98 & 0.91 & 0.95 & 773 \\
+	PortScan 	& 1.00 & 0.79 & 0.88 & 57 \\
 	\bottomrule
 	\end{tabular}
 \end{table}
