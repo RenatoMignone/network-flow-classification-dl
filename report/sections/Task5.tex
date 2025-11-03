@@ -3,6 +3,18 @@ This section analyzes the impact of the different hyperparameters in Deep Learni
 
 \subsection{Design the first Deep Learning}\label{sec:task_5.1}
 In this task, we designed six different architectures, which differ for the number of hidden layers and of neurons per layer, summarized in \cref{tab:metrics_5.1}. The input and output layers are not included in the table, since their value is constant in all architectures and related to the number of features in input (i.e., 16) and of possible classes (i.e., 4), as already described in the previous tasks.
+\begin{figure}
+	\centering
+    \subfloat[][{Train and validation loss.}\label{fig:loss_5b_5.1}]
+	{\includegraphics[width=.45\linewidth]{img/Task5/5.1-Loss_5b.png}} \quad
+	\subfloat[][{Confusion matrix -- text set.}\label{fig:CM_test_5b_5.1}]
+	{\includegraphics[width=.32\linewidth]{img/Task5/5.1-CM_test_5b.png}} \\
+  	\caption{Graphs about the best model (model 5b).}{}
+\end{figure}
+
+\paragraph{Evaluation of the loss} First, we train the models using the training set, and we analyze the training and validation losses. As illustrative example, \cref{fig:loss_5b_5.1} shows the training and validation loss for model 5b, (later identified as the best model), but all models have similar curves. Both losses decrease significantly in the first 5 epochs, while the descent is softer after 20 epochs. Training and validation losses are close at the end of the training process, meaning that all models converge and that overfitting doesn't occur. However, each model reaches different loss values and follows a slightly different trend. At 50 epochs, model 5a has the highest validation loss ($\approx0.18$), while model 5b the lowest ($\approx0.12$). Moreover, for most models this descent is smooth, while for model 5b the line representing the validation loss swings a little, especially between epoch 20 and 35.
+
+\paragraph{Selection of the best model} To select the best model, we look at accuracy and at per-class metrics on the validation set for each model. \Cref{tab:metrics_5.1} summarizes the accuracy and the f-1 score for each model; for each class, recall, precision and f-1 score have almost the same value. Four models have an accuracy between $0.95$ and $0.96$: the one reaching the highest value is model 5b ($\approx 0.96$). From the f-1 scores, we notice that all models are performing very well on the majority class (\texttt{Benign}), and that they are quite able in recognizing \texttt{Brute Force} and \texttt{Dos Hulk} attacks. However, models 3a, 4a and 5a are completely unable to correctly classify the minority class (\texttt{Port Scan}): increasing the number of layers does not imply better performance. In general, NN with more neurons per layer perform better on the minority class. Model 5b reaches the highest f-1 score, and correctly classifies more than \SI{40}{\percent} samples of this class: hence, we choose as best model 5b.
 
 \begin{table}
 \scriptsize
@@ -22,27 +34,14 @@ In this task, we designed six different architectures, which differ for the numb
 	\end{tabular}
 \end{table}
 
-\begin{figure}
-	\centering
-    \subfloat[][{Train and validation loss.}\label{fig:loss_5b_5.1}]
-	{\includegraphics[width=.45\linewidth]{img/Task5/5.1-Loss_5b.png}} \quad
-	\subfloat[][{Confusion matrix -- text set.}\label{fig:CM_test_5b_5.1}]
-	{\includegraphics[width=.31\linewidth]{img/Task5/5.1-CM_test_5b.png}} \\
-  	\caption{Graphs about the best model (model 5b).}{}
-\end{figure}
-
-\paragraph{Evaluation of the loss} First, we train the models using the training set, and we analyze the training and validation losses. As illustrative example, \cref{fig:loss_5b_5.1} shows the training and validation loss for model 5b, (later identified as the best model), but all models have similar curves. Both losses decrease significantly in the first 5 epochs, while the descent is softer after 20 epochs. Training and validation losses are close at the end of the training process, meaning that all models converge and that overfitting doesn't occur. However, each model reaches different loss values and follows a slightly different trend. At 50 epochs, model 5a has the highest validation loss ($\approx0.18$), while model 5b the lowest ($\approx0.12$). Moreover, for most models this descent is smooth, while for model 5b the line representing the validation loss swings a little, especially between epoch 20 and 35.
-
-\paragraph{Selection of the best model} To select the best model, we look at accuracy and at per-class metrics on the validation set for each model. \Cref{tab:metrics_5.1} summarizes the accuracy and the f-1 score for each model; for each class, recall, precision and f-1 score have almost the same value. Four models have an accuracy between $0.95$ and $0.96$: the one reaching the highest value is model 5b ($\approx 0.96$). From the f-1 scores, we notice that all models are performing very well on the majority class (\verb|Benign|), and that they are quite able in recognizing \verb|Brute Force| and \verb|Dos Hulk| attacks. However, models 3a, 4a and 5a are completely unable to correctly classify the minority class (\verb|Port Scan|): increasing the number of layers does not imply better performance. In general, NN with more neurons per layer perform better on the minority class. Model 5b reaches the highest f-1 score, and correctly classifies more than \SI{40}{\percent} samples of this class: hence, we choose as best model 5b.
-
-\paragraph{Performance on the test set of the best model} Model 5b reaches an accuracy of \SI{95.77}{\percent} on the test set, meaning that it is able to generalize well on unseen data. As shown in \cref{fig:CM_test_5b_5.1}, the model is good in classify the majority class (\verb|Benign|) and the \verb|Brute Force| samples, while $\approx$~\SI{10}{\percent} of \verb|DoS Hulk| samples are classified as benign. The model struggles on the minority class (\verb|Port Scan|): two thirds of these flows are classified as benign ($recall=0.32$), potentially leading to undetected attacks. The model also misclassifies some benign and brute force flows as part of the port scan attack ($precision=0.36$).
+\paragraph{Performance on the test set of the best model} Model 5b reaches an accuracy of \SI{95.77}{\percent} on the test set, meaning that it is able to generalize well on unseen data. As shown in \cref{fig:CM_test_5b_5.1}, the model is good in classify the majority class (\texttt{Benign}) and the \texttt{Brute Force} samples, while $\approx$~\SI{10}{\percent} of \texttt{DoS Hulk} samples are classified as benign. The model struggles on the minority class (\texttt{Port Scan}): two thirds of these flows are classified as \texttt{Benign} ($recall=0.32$), potentially leading to undetected attacks. The model also misclassifies some \texttt{Benign} and \texttt{Brute Force} flows as part of the \texttt{Port Scan} attack ($precision=0.36$).
 
 \subsection{The impact of Batch Size}\label{sec:task_5.2}
 This section analyzes the impact of the batch size on the performance of the best model chosen in \cref{sec:task_5.1}.
 
-\paragraph{Performance on the validation set} \Cref{tab:batchsize_5.2} summarizes the performance on the validation set obtained by the model using the different batch sizes. In particular, the model trained using mini-batches of 4 samples is the one reaching the highest accuracy ($\approx \SI{97}{\percent}$) and per-class f-1 scores on the validation set, being able to correctly classify the \SI{80}{\percent} of samples of the minority class. The model trained using mini-batches of 64 samples has also an accuracy higher than \SI{96}{\percent}, but it is less able of identifying \verb|Port Scan| samples, while it performs well on the other classes. The models trained using bigger batches have a null precision and recall on the minority class, since in every batch there are few of its samples. In fact, using very small batches we increase stochasticity in parameter updates, that can help escape shallow local minima, which helps the model generalize better, also on the minority class.
+\paragraph{Performance on the validation set} \Cref{tab:batchsize_5.2} summarizes the performance on the validation set obtained by the model using the different batch sizes. In particular, the model trained using mini-batches of 4 samples is the one reaching the highest accuracy ($\approx \SI{97}{\percent}$) and per-class f-1 scores on the validation set, being able to correctly classify the \SI{80}{\percent} of samples of the minority class. The model trained using mini-batches of 64 samples has also an accuracy higher than \SI{96}{\percent}, but it is less able of identifying \texttt{Port Scan} samples, while it performs well on the other classes. The models trained using bigger batches have a null precision and recall on the minority class, since in every batch there are few of its samples. In fact, using very small batches we increase stochasticity in parameter updates, that can help escape shallow local minima, which helps the model generalize better, also on the minority class.
 
-\paragraph{Evaluation of the training time} \Cref{tab:batchsize_5.2} reports also the training time for each model, depending on the batch size. The model using mini-batches of 4 samples needs almost \SI{80}{\second} to complete the training, while with mini-batches of 64 elements this phase is completed in less than \SI{9}{\second}, almost one tenth of the initial one. With bigger mini-batches, the training time decreases, but less drastically than in the previous case. With small mini-batches, weights are updated many times at each epoch: increasing the number of iterations leads to better generalization, but also to an increase in the execution time. Large mini-batches, instead, do not bring a high advantage in terms of time, while we saw a performance decrease. Hence, we still consider as best model the one trained using 64 mini-batches, because it has a good balance between training time and performance.
+\paragraph{Evaluation of the training time} \Cref{tab:batchsize_5.2} reports also the training time for each model, depending on the batch size. The model using mini-batches of 4 samples needs almost \SI{80}{\second} to complete the training, while with mini-batches of 64 elements this phase is completed in less than \SI{10}{\second}. With bigger mini-batches, the training time decreases, but less drastically than in the previous case. With small mini-batches, weights are updated many times at each epoch: increasing the number of iterations leads to better generalization, but also to an increase in the execution time. Large mini-batches, instead, do not bring a high advantage in terms of time, while we saw a performance decrease. Hence, we still consider as best model the one trained using 64 mini-batches, because it has a good balance between training time and performance.
 \begin{table}
 \scriptsize
   \centering
@@ -51,17 +50,17 @@ This section analyzes the impact of the batch size on the performance of the bes
 	\begin{tabular}{lS[table-format=1.4]SSSSS}
 	\toprule
 	{Batch size} & {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} & {Time [\si{\second}]\tablefootnote{Executed on a MacBook Pro, M1, 2020}}\\ \midrule
-	4     	& 0.9692    & 0.98 	& 		0.94 	& 		0.94	& 0.88 	& 78.74	\\
-	64 		& 0.9635    & 0.98 	& 		0.94 	& 		0.94	& 0.60	& 8.51	\\
-	256 	& 0.9541    & 0.97 	& 		0.91 	& 		0.93	& 0.00	& 4.59 	\\
-	1024 	& 0.9390    & 0.96 	& 		0.83 	& 		0.92	& 0.00	& 3.88 	\\
+	4     	& 0.9692    & 0.98 	& 		0.94 	& 		0.94	& 0.88 	& 84.10	\\
+	64 		& 0.9635    & 0.98 	& 		0.94 	& 		0.94	& 0.60	& 9.91	\\
+	256 	& 0.9541    & 0.97 	& 		0.91 	& 		0.93	& 0.00	& 5.53 	\\
+	1024 	& 0.9390    & 0.96 	& 		0.83 	& 		0.92	& 0.00	& 3.77 	\\
 	\bottomrule
 	\end{tabular}
 \end{table}
 
 \subsection{The impact of the Optimizer}
 This section analyzes the impact of the optimizer on the performance of the best model chosen in \cref{sec:task_5.2}.
-\paragraph{Evaluation of the loss} \Cref{fig:loss_optm_5.3} shows the trend of the validation losses for the models trained using different optimizers; the training losses follow similar curves. At the end of the training process, almost all models reach a validation loss of $\approx 0.7$: only with AdamW optimizer the model has a lower loss (\num{0.12}). With SGD and SGD with a low momentum, the loss decreases mostly in the first 20 epochs, then it slows down: the model is probably stuck in a local minimum. With higher momentum values, the initial improvement occurs in less epochs, and we see that at about 45 epochs the loss starts decreasing more significantly again (suggesting under-fitting). With AdamW optimizer, we notice a faster convergence to a low value of loss, leading to the high performance already comment on in the previous sections. With the other optimizers, all models reach an accuracy of \SI{75}{\percent} on the validation set, tending to classify all samples as \verb|Benign|.
+\paragraph{Evaluation of the loss} \Cref{fig:loss_optm_5.3} shows the trend of the validation losses for the models trained using different optimizers; the training losses follow similar curves. At the end of the training process, almost all models reach a validation loss of $\approx 0.7$: only with AdamW optimizer the model has a lower loss (\num{0.12}). With SGD and SGD with a low momentum, the loss decreases mostly in the first 20 epochs, then it slows down: the model is probably stuck in a local minimum. With higher momentum values, the initial improvement occurs in less epochs, and we see that at about 45 epochs the loss starts decreasing more significantly again (suggesting under-fitting). With AdamW optimizer, we notice a faster convergence to a low value of loss, leading to the high performance already comment on in the previous sections. With the other optimizers, all models reach an accuracy of \SI{75}{\percent} on the validation set, tending to classify all samples as \texttt{Benign}.
 
 \begin{figure}
 	\centering
@@ -72,28 +71,46 @@ This section analyzes the impact of the optimizer on the performance of the best
   	\caption{Validation losses for Task 5.3.}{}
 \end{figure}
 
-\paragraph{Evaluation of the training time} The training process~\footnote{Executed on a MacBook Pro, M1, 2020} for the models using SGD and SGD with momentum takes around \SI{6}{\second} (SGD tends to be slightly faster than SGD with momentum), while with AdamW almost \SI{9}{\second}. In SGD, each step is computationally fast, since it uses a fixed learning rate (or one with a predefined schedule) for all parameters, even though it requires more epochs to converge. In SGD with momentum, each epoch is slightly longer due to the usage of momentum, but it may help escape from local minima. AdamW requires more computations for each epoch, but allows better and faster (in terms of epochs) convergence. Hence, the best architecture is the one with AdamW optimizer.
+\paragraph{Evaluation of the training time} The training process~\footnote{Executed on a MacBook Pro, M1, 2020} for the models using SGD and SGD with low momentum takes around \SI{6}{\second}, that increases to \SI{8}{\second} and \SI{9}{\second} with momentum of \num{0.5} and \num{0.9} respectively, while with AdamW about \SI{12}{\second}. In SGD, each step is computationally fast, since it uses a fixed learning rate (or one with a predefined schedule) for all parameters, even though it requires more epochs to converge. In SGD with momentum, each epoch is slightly longer due to the usage of momentum, but it may help escape from local minima. AdamW requires more computations for each epoch, but allows better and faster (in terms of epochs) convergence. Hence, the best architecture is the one with AdamW optimizer.
 
-\paragraph{Evaluation of the learning rate and number of epochs} Finally, we repeat the training process using four different learning rates (\num{0.00005}, \num{0.0005}, \num{0.005} and \num{0.05}) and number of epochs (25, 50, 100 and 200). \Cref{fig:loss_lr_5.3} shows the validation loss for 200 epochs using the different learning rates. With a very low learning rate, the descent of the loss is very smooth, while the more we increase this value the noisier the curve becomes. In particular, with the highest learning rate we see big jumps, especially in the first 60 epochs; then the loss remains close to \SI{0.3}. The lowest loss is reached with learning rate of \num{0.005} at 100 epochs, and with \num{0.0005} at 200 epochs.
+\paragraph{Evaluation of the learning rate and number of epochs} Finally, we repeat the training process using four different learning rates (\num{0.00005}, \num{0.0005}, \num{0.005} and \num{0.05}) and number of epochs (25, 50, 100 and 200). \Cref{fig:loss_lr_5.3} shows the validation loss for 200 epochs using the different learning rates. With a very low learning rate, the descent of the loss is very smooth, while the more we increase this value the noisier the curve becomes. In particular, with the highest learning rate we see that the loss oscillates around \num{0.4} in the first 125 epochs, while then it loss remains close to \num{0.75}. The lowest loss is reached with learning rate of \num{0.005} close to 100 epochs, and with \num{0.0005} at about 200 epochs.
 
-Looking at the performance, we notice that the models with higher learning rate have high variations of accuracy across the epochs, and generally this value does not improve across the epochs. With learning rate of \num{0.05} the model is unable to classify the minority class, probably because it ``jumps'' around the minimum without reaching it in the GD. With \num{0.005} reaches an accuracy of about \SI{95}{\percent} on the validation set at 50 epochs, but increasing the number of iteration allows the model to learn how to classify the minority class samples. The same happens for the model with learning rate of \num{0.0005}, but in this case the overall performance is better, and at 200 epochs it reaches an accuracy of \SI{97.15}{\percent} on the validation set and an f-1 score of \num{0.88} on the minority class. With a very low learning rate, finally, the accuracy is about \SI{94}{\percent} after the first 50 epochs, but the model is again unable to correctly classify the minority class: each update in the GD process is too small, and the model needs many epochs to reach convergence.
+Looking at the performance, we notice that the models with higher learning rate have high variations of accuracy across the epochs, and generally this value does not improve across the epochs. With learning rate of \num{0.05} the model is unable to classify the minority class, probably because it ``jumps'' around the minimum without reaching it in the GD. On the other hand, with a very low learning rate (\num{0.00005}), the accuracy is about \SI{94}{\percent} after the first 50 epochs, but the model is again unable to correctly classify the minority class: each update in the GD process is too small, and the model needs many epochs to reach convergence. Hence, the best performance is reached with the intermediate values of learning rate, after 100 and 200 epochs. \Cref{tab:metrics_5.3} summarizes the key performance metrics of those models, reporting the overall accuracy and precision (P$_{PS}$) and recall (R$_{PS}$) for the minority class (\texttt{Port Scan}), since all models perform well on the other ones. The model with learning rate of \num{0.0005} reaches the highest values of accuracy. However, after 100 epochs, the model generates few false positives on the \texttt{Port Scan}, classifying some \texttt{Benign} and \texttt{Brute Force} flows as belonging to that class. At 200 epochs, instead, the recall on the minority class is quite low, since many of these samples are classified as \texttt{Benign}. The model with learning rate \num{0.005}, instead, has a lower overall accuracy, but after 200 epochs both recall and precision on the minority class are high, meaning that the model is quite good at discerning those samples.
 
-From this discussion, we deduce that the best model is the one with learning rate of \num{0.0005} and 200 epochs. \Cref{tab:metrics_5.3} summarizes the classification report for the test set: an accuracy of \SI{97.29}{\percent} is reached, and \SI{80}{\percent} of the samples of the minority class are correctly classified, meaning that the model generalizes well on unseen data.
+From this discussion, we deduce that the best model is the one with learning rate of \num{0.005} and 200 epochs. \Cref{tab:metrics_test_5.3} summarizes the classification report for the test set: an accuracy of \SI{95.66}{\percent} is reached, and \SI{80}{\percent} of the samples of the minority class are correctly classified, meaning that the model generalizes well on unseen data.
 
 \begin{table}
+\begin{minipage}{0.47\textwidth}
 \scriptsize
   \centering
-	\caption{Classification report on the test set for the best model (learning rate of \num{0.0005} and 200 epochs).}
+	\caption{Performance on the validation set of the best models.}
 	\label{tab:metrics_5.3}
+	\begin{tabular}{lSS[table-format=1.4]S[table-format=1.2]S[table-format=1.2]}
+	\toprule
+	{LR} & {Epochs} & {Accuracy} & {P$_{PS}$} & {R$_{PS}$} \\ \midrule
+	0.0005 	& 100 & 0.9644 & 0.62 & 0.75 \\
+	0.0005 	& 200 & 0.9648 & 0.69 & 0.35 \\
+	0.005 	& 100 & 0.9628 & 0.93 & 0.46 \\
+	0.005 	& 200 & 0.9584 & 0.90 & 0.75 \\
+	\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill  % <---
+\begin{minipage}{0.47\textwidth}
+\scriptsize
+  \centering
+	\caption{Classification report on the test set for the best model (lr = \num{0.0005} and 200 epochs).}
+	\label{tab:metrics_test_5.3}
 	\begin{tabular}{lSSSS[table-format=4.0]}
 	\toprule
 	{Class} & {Precision} & {Recall} & {F1-score} & {Support} \\ \midrule
-	Benign 		& 0.97 & 0.99 & 0.98 & 3848 \\
-	Brute Force & 0.92 & 0.95 & 0.94 & 286 \\
-	DoS Hulk 	& 0.98 & 0.91 & 0.95 & 773 \\
-	PortScan 	& 1.00 & 0.79 & 0.88 & 57 \\
+	Benign 		& 0.97 & 0.97 & 0.97 & 3848 \\
+	Brute Force & 0.78 & 0.95 & 0.87 & 286 \\
+	DoS Hulk 	& 0.99 & 0.90 & 0.94 & 773 \\
+	PortScan 	& 0.94 & 0.74 & 0.82 & 57 \\
 	\bottomrule
 	\end{tabular}
+		\end{minipage}
 \end{table}
 
 
