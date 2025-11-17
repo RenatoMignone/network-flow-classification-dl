@@ -2,7 +2,7 @@
 This section investigates the bias introduced by the \texttt{Destination Port} feature and the impact of removing it from the dataset used in the previous tasks.
 
 \subsection{Stress-testing the port assumption}\label{sec:task_3.1}
-During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset used destination port~80. To verify whether the trained network relied on this artefact, we modified the test split by replacing port~80 with~8080 for all \verb|Brute Force| samples and we re-ran inference with the best model selected in Task~2 (64 neurons with ReLU).
+During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset used destination port~80, hence the model may reasonably assume that \verb|Brute Force| attacks can only come to port 80. To verify whether the trained network relied on this artefact, we modified the test split by replacing port~80 with~8080 for all \verb|Brute Force| samples and we re-ran inference with the best model selected in Task~2.
 
 \begin{table}
 \scriptsize
@@ -31,7 +31,7 @@ During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset 
 \paragraph{Interpretation} The loss of recall is caused by the extreme class imbalance (only~285 \verb|Brute Force| samples in the test set before the modification) and the presence of an easy shortcut. The confusion-matrix comparison in \cref{fig:task3_portswap_cm} shows that almost every modified attack is now predicted as \verb|Benign|, confirming that the feature bias undermines generalisation.
 
 \subsection{Dataset rebuilt without the port feature}\label{sec:task_3.2}
-To avoid this shortcut we removed \texttt{Destination Port} from the raw CSV and repeated the preprocessing pipeline (duplicate removal, NaN and infinite filtering, standardisation and stratified splits). The removal increases the number of duplicated rows because flows that differed only by their port now become identical and are collapsed during deduplication. The resulting class distribution is shown in \cref{tab:task3_classbalance}.
+To avoid this shortcut we removed \texttt{Destination Port} from the Dataset and repeated the preprocessing pipeline. The removal increases the number of duplicated rows because flows that differed only by their port now become identical and are collapsed during deduplication. The resulting class distribution is shown in \cref{tab:task3_classbalance}.
 
 \begin{table}
 \scriptsize
@@ -52,6 +52,6 @@ To avoid this shortcut we removed \texttt{Destination Port} from the raw CSV and
 	\end{tabular}
 \end{table}
 
-\paragraph{Class composition} The \verb|Port Scan| class is the most affected: many flows differed only by their destination port, therefore the deduplication step removes almost all of them once that feature is dropped. \verb|Brute Force| and \verb|DoS Hulk| retain the same volume, while \verb|Benign| decreases moderately.
+\paragraph{Class composition} The \verb|Port Scan| class is the most affected due to the nature of the attack: many flows differed only by their destination port, therefore the deduplication step removes almost all of them once that feature is dropped. \verb|Brute Force| and \verb|DoS Hulk| retain the same volume, while \verb|Benign| decreases moderately.
 
 \paragraph{Discussion} Despite the reduction, the dataset is still highly imbalanced. After stratified splitting we obtain 171, 57 and 57 \verb|Port Scan| samples in the training, validation and test sets respectively, compared to about 10.1k benign flows in the training split. Nevertheless, the new representation forces the models trained in Task~4 and beyond to rely on timing- and size-based statistics instead of a single categorical shortcut, yielding a more realistic setting for intrusion-detection experiments.

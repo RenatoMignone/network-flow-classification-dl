@@ -2,12 +2,12 @@
 This section compares the best shallow network selected in Task~2 (one hidden layer with 64 neurons and ReLU) when trained with a standard cross-entropy loss and with its class-weighted variant. All experiments use the dataset rebuilt in Task~3, split into 60/20/20 with stratification.
 
 \subsection{Baseline cross-entropy}\label{sec:task_4.1}
-\paragraph{Validation behaviour} Training with unweighted cross-entropy yields an accuracy of \SI{95.02}{\percent} on the validation set and \SI{94.99}{\percent} on the test set. However, the minority class is almost ignored: \verb|Port Scan| achieves a recall of only~\SI{18}{\percent} and an F$_1$ score of~0.24 (cf. \cref{tab:task4_losses}). The model therefore focuses on the majority classes (\verb|Benign| and \verb|DoS Hulk|), as confirmed by the confusion matrices in \cref{fig:task4_confusion_baseline}.
+\paragraph{Validation behaviour} Training with unweighted cross-entropy yields an accuracy of \SI{95.02}{\percent} on the validation set and \SI{94.99}{\percent} on the test set. However, the minority class is almost ignored: \verb|Port Scan| achieves a recall of only~\SI{18}{\percent} and an F$_1$ score of~0.24 (cf. \cref{tab:task4_losses}). The model therefore focuses on the majority classes (\verb|Benign| and \verb|DoS Hulk|), as confirmed by the confusion matrices in \cref{fig:task4_confusion_baseline}. The minority \texttt{Port Scan} class is mostly absorbed into the \texttt{Benign} predictions.
 
 \begin{figure}
 	\centering
 	\includegraphics[width=0.8\linewidth]{img/Task4/Task4_confusion_matrices_baseline.png}
-	\caption{Validation and test confusion matrices for the shallow network trained with plain cross-entropy. The minority \texttt{Port Scan} class is mostly absorbed into the \texttt{Benign} predictions.}
+	\caption{Validation and test confusion matrices for the shallow network trained with plain cross-entropy.}
 	\label{fig:task4_confusion_baseline}
 \end{figure}
 
@@ -16,7 +16,7 @@ This section compares the best shallow network selected in Task~2 (one hidden la
 \begin{figure}
 	\centering
 	\includegraphics[width=0.5\linewidth]{img/Task4/Task4_training_loss_baseline_relu.png}
-	\caption{After an initial descent, the validation loss quickly plateaus and remains nearly flat, indicating that learning stagnates once the majority classes are fitted and the minority class provides little gradient signal.}
+	\caption{Training and validation losses for the baseline cross entropy model.}
 	\label{fig:task4_loss_baseline}
 \end{figure}
 
@@ -46,18 +46,18 @@ This section compares the best shallow network selected in Task~2 (one hidden la
 
 \begin{figure}
 	\centering
-	\includegraphics[width=0.8\linewidth]{img/Task4/Task4_confusion_matrices_weighted.png}
-	\caption{Validation and test confusion matrices after retraining with class-weighted cross-entropy. Recall on \texttt{Port Scan} increases sharply, while more \texttt{Benign} flows are misclassified as \texttt{Port Scan}.}
-	\label{fig:task4_confusion_weighted}
-\end{figure}
-
-\paragraph{Training dynamics} The weighted-loss curve in \cref{fig:task4_loss_weighted} shows a slower optimisation but a steadier validation trend once the minority class contributes to the gradient.
-
-\begin{figure}
-	\centering
 	\includegraphics[width=0.5\linewidth]{img/Task4/Task4_training_loss_weighted.png}
-	\caption{Training and validation losses for the class-weighted model. The higher asymptotic loss reflects the emphasis placed on the minority class, while the validation curve stabilises after the reweighted classes start balancing the gradient.}
+	\caption{Training and validation losses for the class-weighted model.}
 	\label{fig:task4_loss_weighted}
 \end{figure}
 
-\paragraph{Summary} Class weighting recovers the rare class at the price of a \SI{2}{\percent} drop in global accuracy and additional false positives. These experiments highlight the need for imbalance-aware objectives in the subsequent deep-learning tasks, where alternative strategies (e.g., focal losses or re-sampling) could further refine the balance between detection rate and alert volume.
+\paragraph{Training dynamics} The weighted-loss curve in \cref{fig:task4_loss_weighted} shows a slower optimisation but a steadier validation trend once the minority class contributes to the gradient. The higher asymptotic loss reflects the emphasis placed on the minority class, while the validation curve stabilises after the reweighted classes start balancing the gradient. From the confusion matrices we can see that the recall on \texttt{Port Scan} increases sharply, while more \texttt{Benign} flows are misclassified as \texttt{Port Scan}.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.8\linewidth]{img/Task4/Task4_confusion_matrices_weighted.png}
+	\caption{Validation and test confusion matrices after retraining with class-weighted cross-entropy.}
+	\label{fig:task4_confusion_weighted}
+\end{figure}
+
+\paragraph{Summary} Class weighting recovers the rare class at the price of a \SI{2}{\percent} drop in global accuracy and additional false positives. As summarized in \cref{tab:task4_losses}, the F1 score of the \texttt{Port Scan} class nearly doubles when using the weighted loss, while the F1 score for the other classes remains roughly the same. These experiments highlight the need for imbalance-aware objectives in the subsequent deep-learning tasks, where alternative strategies (e.g., focal losses or re-sampling) could further refine the balance between detection rate and alert volume. 
