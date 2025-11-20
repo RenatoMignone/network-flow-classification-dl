@@ -11,11 +11,11 @@ the models using the dataset pre-processed in Task 3.
     \subfloat[][{Confusion matrix -- test set (weight decay=\num{0.0001}).}\label{fig:CM_test_6}]
 	{\includegraphics[width=.31\linewidth]{img/Task6/Task6_confusion_matrix_test_best_model.png}} \quad
 	\caption{Plots for Task 6.}{}
-\end{figure}	
+\end{figure}
 
 \paragraph{Regularization techniques} \Cref{tab:metrics_6} summarizes the performance (accuracy and per class f-1 scores) on the validation set of the models with different normalization techniques and weight normalization. The values on the test set are very similar. The model used in the previous paragraph is the one with weight decay equal to \num{0.01}. With a low dropout value (\num{0.25}), the model reaches good performance as the original one, since just one fourth of the neurons is shut down during training. With higher values of dropout (\num{0.5} and \num{0.75}), the model becomes unable to correctly classify the minority class and struggles also with \texttt{Brute Force} samples, probably because too few neurons actively learn from the training data. Then, we placed a batch normalization layer after the even linear layers of the original model: a high accuracy is reached, and the model is able to correctly classify two thirds of the samples of the minority class. Finally, we applied weight normalization using the \emph{weight\textunderscore decay} parameter of the AdamW optimizer: in particular, we used \num{0}, \num{1e-4}, \num{1e-2} and \num{1} as values. With \num{0} and \num{1e-2}, the models are quite able to discern the classes, and correctly assign to \texttt{Port Scan} almost half of its samples. With \num{1}, instead, the model struggles to classify the minority class. The overall best performance is obtained using \num{1e-4}: even though some attacks are still undetected (since their samples are classified as \texttt{Benign}), the model is able to identify most malicious flows. Finally, we evaluate the performance of the best model on the test set (i.e., with weight decay~=~\num{1e-4}), looking at the confusion matrix (\cref{fig:CM_test_6}). The model also correctly classifies the vast majority of the samples, meaning that it is general enough.
 
-\begin{table}
+\begin{table}[t]
 \scriptsize
   \centering
 	\caption{Performance on the validation set depending on the regularization technique in Task 6.}
