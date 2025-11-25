@@ -7,14 +7,14 @@ In this task, we designed six different architectures, which differ for the numb
 	\centering
     \subfloat[][{Train and validation loss.}\label{fig:loss_5b_5.1}]
 	{\includegraphics[width=.45\linewidth]{img/Task5/5.1-Loss_5b.png}} \quad
-	\subfloat[][{Confusion matrix -- text set.}\label{fig:CM_test_5b_5.1}]
+	\subfloat[][{Confusion matrix -- test set.}\label{fig:CM_test_5b_5.1}]
 	{\includegraphics[width=.32\linewidth]{img/Task5/5.1-CM_test_5b.png}} \\
   	\caption{Graphs about the best model (model 5b).}{}
 \end{figure}
 
-\paragraph{Evaluation of the loss} First, we train the models using the training set, and we analyze the training and validation losses. As illustrative example, \cref{fig:loss_5b_5.1} shows the training and validation loss for model 5b, (later identified as the best model), but all models have similar curves. Both losses decrease significantly in the first 5 epochs, while the descent is softer after 20 epochs. Training and validation losses are close at the end of the training process, meaning that all models converge and that overfitting doesn't occur. However, each model reaches different loss values and follows a slightly different trend. At 50 epochs, model 5a has the highest validation loss ($\approx0.18$), while model 5b the lowest ($\approx0.12$). Moreover, for most models this descent is smooth, while for model 5b the line representing the validation loss swings a little, especially between epoch 20 and 35.
+\paragraph{Evaluation of the loss} First, we train the models using the training set, and we analyze the training and validation losses. As illustrative example, \cref{fig:loss_5b_5.1} shows the training and validation loss for model 5b, (later identified as the best model), but all models have similar curves. Both losses decrease significantly in the first 5 epochs, while the descent is softer after 20 epochs. Training and validation losses are close at the end of the training process, meaning that all models converge and that overfitting does not occur. However, each model reaches different loss values and follows a slightly different trend. At 50 epochs, model 5a has the highest validation loss ($\approx0.18$), while model 5b the lowest ($\approx0.12$). Moreover, for most models this descent is smooth, while for model 5b the line representing the validation loss swings a little, especially between epoch 20 and 35.
 
-\paragraph{Selection of the best model} To select the best model, we look at accuracy and at per-class metrics on the validation set for each model. \Cref{tab:metrics_5.1} summarizes the accuracy and the f-1 score for each model; for each class, recall, precision and f-1 score have almost the same value. Four models have an accuracy between $0.95$ and $0.96$: the one reaching the highest value is model 5b ($\approx 0.96$). From the f-1 scores, we notice that all models are performing very well on the majority class (\texttt{Benign}), and that they are quite able in recognizing \texttt{Brute Force} and \texttt{Dos Hulk} attacks. However, models 3a, 4a and 5a are completely unable to correctly classify the minority class (\texttt{Port Scan}): increasing the number of layers does not imply better performance. In general, NN with more neurons per layer perform better on the minority class. Model 5b reaches the highest f-1 score, and correctly classifies more than \SI{40}{\percent} samples of this class: hence, we choose as best model 5b.
+\paragraph{Selection of the best model} To select the best model, we look at accuracy and at per-class metrics on the validation set for each model. \Cref{tab:metrics_5.1} summarizes the accuracy and the F1-score for each model; for each class, recall, precision and F1-score have almost the same value. Four models have an accuracy between $0.95$ and $0.96$: the one reaching the highest value is model 5b ($\approx 0.96$). From the F1-scores, we notice that all models are performing very well on the majority class (\texttt{Benign}), and that they are quite able in recognizing \texttt{Brute Force} and \texttt{Dos Hulk} attacks. However, models 3a, 4a and 5a are completely unable to correctly classify the minority class (\texttt{Port Scan}): increasing the number of layers does not imply better performance. In general, NN with more neurons per layer perform better on the minority class. Model 5b reaches the highest F1-score, and correctly classifies more than \SI{40}{\percent} samples of this class: hence, we choose as best model 5b.
 
 \begin{table}
 \scriptsize
@@ -23,7 +23,7 @@ In this task, we designed six different architectures, which differ for the numb
 	\label{tab:metrics_5.1}
 	\begin{tabular}{cclS[table-format=1.4]SSSS}
 	\toprule
-	{Model} & {Layers} 	  & {\# Neurons}  		& {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} \\ \midrule
+	{Model} & {Layers} 	  & {\# Neurons}  		& {Accuracy}  & {F1-score$_{Benign}$} & {F1-score$_{BruteForce}$} & 	{F1-score$_{DosHulk}$} & {F1-score$_{PortScan}$} \\ \midrule
 	3a 		& 3         & \{8,16,8\}      		& 0.9437    & 0.96 	& 		0.87 	& 		0.92	& 0.00	\\
 	3b 		& 3         & \{16,32,16\}    		& 0.9570    & 0.97 	& 		0.94 	& 		0.93	& 0.19	\\
 	4a 		& 4         & \{32,16,4,8\}  		& 0.9519    & 0.97 	& 		0.89 	& 		0.94	& 0.00 	\\
@@ -39,7 +39,7 @@ In this task, we designed six different architectures, which differ for the numb
 \subsection{The impact of Batch Size}\label{sec:task_5.2}
 This section analyzes the impact of the batch size on the performance of the best model chosen in \cref{sec:task_5.1}.
 
-\paragraph{Performance on the validation set} \Cref{tab:batchsize_5.2} summarizes the performance on the validation set obtained by the model using the different batch sizes. In particular, the model trained using mini-batches of 4 samples is the one reaching the highest accuracy ($\approx \SI{97}{\percent}$) and per-class f-1 scores on the validation set, being able to correctly classify the \SI{80}{\percent} of samples of the minority class. The model trained using mini-batches of 64 samples has also an accuracy higher than \SI{96}{\percent}, but it is less able of identifying \texttt{Port Scan} samples, while it performs well on the other classes. The models trained using bigger batches have a null precision and recall on the minority class, since in every batch there are few of its samples. In fact, using very small batches we increase stochasticity in parameter updates, that can help escape shallow local minima, which helps the model generalize better, also on the minority class.
+\paragraph{Performance on the validation set} \Cref{tab:batchsize_5.2} summarizes the performance on the validation set obtained by the model using the different batch sizes. In particular, the model trained using mini-batches of 4 samples is the one reaching the highest accuracy ($\approx \SI{97}{\percent}$) and per-class F1-scores on the validation set, being able to correctly classify the \SI{80}{\percent} of samples of the minority class. The model trained using mini-batches of 64 samples has also an accuracy higher than \SI{96}{\percent}, but it is less able of identifying \texttt{Port Scan} samples, while it performs well on the other classes. The models trained using bigger batches have a null precision and recall on the minority class, since in every batch there are few of its samples. In fact, using very small batches we increase stochasticity in parameter updates, that can help escape shallow local minima, which helps the model generalize better, also on the minority class.
 
 \paragraph{Evaluation of the training time} \Cref{tab:batchsize_5.2} reports also the training time for each model, depending on the batch size. The model using mini-batches of 4 samples needs almost \SI{80}{\second} to complete the training, while with mini-batches of 64 elements this phase is completed in less than \SI{10}{\second}. With bigger mini-batches, the training time decreases, but less drastically than in the previous case. With small mini-batches, weights are updated many times at each epoch: increasing the number of iterations leads to better generalization, but also to an increase in the execution time. Large mini-batches, instead, do not bring a high advantage in terms of time, while we saw a performance decrease. Hence, we still consider as best model the one trained using 64 mini-batches, because it has a good balance between training time and performance.
 \begin{table}
@@ -49,7 +49,7 @@ This section analyzes the impact of the batch size on the performance of the bes
 	\label{tab:batchsize_5.2}
 	\begin{tabular}{lS[table-format=1.4]SSSSS}
 	\toprule
-	{Batch size} & {Accuracy}  & {f-1 score$_{Benign}$} & {f-1 score$_{BruteForce}$} & 	{f-1 score$_{DosHulk}$} & {f-1 score$_{PortScan}$} & {Time [\si{\second}]\tablefootnote{Executed on a MacBook Pro, M1, 2020}}\\ \midrule
+	{Batch size} & {Accuracy}  & {F1-score$_{Benign}$} & {F1-score$_{BruteForce}$} & 	{F1-score$_{DosHulk}$} & {F1-score$_{PortScan}$} & {Time [\si{\second}]\tablefootnote{Executed on a MacBook Pro, M1, 2020}}\\ \midrule
 	4     	& 0.9692    & 0.98 	& 		0.94 	& 		0.94	& 0.88 	& 84.10	\\
 	64 		& 0.9635    & 0.98 	& 		0.94 	& 		0.94	& 0.60	& 9.91	\\
 	256 	& 0.9541    & 0.97 	& 		0.91 	& 		0.93	& 0.00	& 5.53 	\\
@@ -71,7 +71,7 @@ This section analyzes the impact of the optimizer on the performance of the best
   	\caption{Validation losses for Task 5.3.}{}
 \end{figure}
 
-\paragraph{Evaluation of the training time} The training process~\footnote{Executed on a MacBook Pro, M1, 2020} for the models using SGD and SGD with low momentum takes around \SI{6}{\second}, that increases to \SI{8}{\second} and \SI{9}{\second} with momentum of \num{0.5} and \num{0.9} respectively, while with AdamW about \SI{12}{\second}. In SGD, each step is computationally fast, since it uses a fixed learning rate (or one with a predefined schedule) for all parameters, even though it requires more epochs to converge. In SGD with momentum, each epoch is slightly longer due to the usage of momentum, but it may help escape from local minima. AdamW requires more computations for each epoch, but allows better and faster (in terms of epochs) convergence. Hence, the best architecture is the one with AdamW optimizer.
+\paragraph{Evaluation of the training time} The training process\footnote{Executed on a MacBook Pro, M1, 2020} for the models using SGD and SGD with low momentum takes around \SI{6}{\second}, that increases to \SI{8}{\second} and \SI{9}{\second} with momentum of \num{0.5} and \num{0.9} respectively, while with AdamW about \SI{12}{\second}. In SGD, each step is computationally fast, since it uses a fixed learning rate (or one with a predefined schedule) for all parameters, even though it requires more epochs to converge. In SGD with momentum, each epoch is slightly longer due to the usage of momentum, but it may help escape from local minima. AdamW requires more computations for each epoch, but allows better and faster (in terms of epochs) convergence. Hence, the best architecture is the one with AdamW optimizer.
 
 \begin{table}[t]
 \begin{minipage}{0.47\textwidth}
@@ -79,7 +79,7 @@ This section analyzes the impact of the optimizer on the performance of the best
   \centering
 	\caption{Performance on the validation set of the best models.}
 	\label{tab:metrics_5.3}
-	\begin{tabular}{lSS[table-format=1.4]S[table-format=1.2]S[table-format=1.2]}
+	\begin{tabular}{lcS[table-format=1.4]S[table-format=1.2]S[table-format=1.2]}
 	\toprule
 	{LR} & {Epochs} & {Accuracy} & {P$_{PS}$} & {R$_{PS}$} \\ \midrule
 	0.0005 	& 100 & 0.9644 & 0.62 & 0.75 \\
@@ -93,7 +93,7 @@ This section analyzes the impact of the optimizer on the performance of the best
 \begin{minipage}{0.47\textwidth}
 \scriptsize
   \centering
-	\caption{Classification report on the test set for the best model (lr = \num{0.0005} and 200 epochs).}
+	\caption{Classification report on the test set for the best model (lr = \num{0.005} and 200 epochs).}
 	\label{tab:metrics_test_5.3}
 	\begin{tabular}{lSSSS[table-format=4.0]}
 	\toprule

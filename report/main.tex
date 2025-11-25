@@ -19,10 +19,8 @@
 \usepackage{nicefrac}
 \usepackage{multirow}
 \usepackage{booktabs}
+\usepackage{xurl}
 
-\usepackage{cleveref}
-\crefformat{section}{#2\S#1#3}
-\Crefname{figure}{Fig.}{Fig.}
 
 \usepackage{graphicx}
 \usepackage{pgfplots}
@@ -35,6 +33,11 @@
 \usepackage{csvsimple}
 
 \usepackage{tablefootnote}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\crefformat{section}{#2\S#1#3}
+\Crefname{figure}{Fig.}{Fig.}
 
 \newcommand{\placeholder}{\textcolor{red}{[PLACEHOLDER]~}}
 \newcommand{\todo}{\textcolor{red}{[TODO]:~}}

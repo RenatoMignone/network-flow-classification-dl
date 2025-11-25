@@ -2,7 +2,7 @@
 This section investigates the bias introduced by the \texttt{Destination Port} feature and the impact of removing it from the dataset used in the previous tasks.
 
 \subsection{Stress-testing the port assumption}\label{sec:task_3.1}
-During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset used destination port~80, hence the model may reasonably assume that \verb|Brute Force| attacks can only come to port 80. To verify whether the trained network relied on this artefact, we modified the test split by replacing port~80 with~8080 for all \verb|Brute Force| samples and we re-ran inference with the best model selected in Task~2.
+During Task~2 we observed that every \texttt{Brute Force} flow in the raw dataset used destination port~80, hence the model may reasonably assume that \verb|Brute Force| attacks can only come to port 80. To verify whether the trained network relied on this artefact, we modified the test split by replacing port~80 with~8080 for all \verb|Brute Force| samples and we re-ran inference with the best model selected in Task~2.
 
 \begin{table}
 \scriptsize
@@ -19,7 +19,7 @@ During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset 
 	\end{tabular}
 \end{table}
 
-\paragraph{Model behaviour} As summarised in \cref{tab:task3_portswap}, the overall accuracy drops by more than \SI{4}{\percent} and the \verb|Brute Force| recall collapses to \SI{5}{\percent}. All other classes remain substantially unaffected. Hence the classifier exploits the deterministic mapping between the minority class and port~80, rather than learning signature-level patterns.
+\paragraph{Model behavior} As summarized in \cref{tab:task3_portswap}, the overall accuracy drops by more than \SI{4}{\percent} and the \verb|Brute Force| recall collapses to \SI{5}{\percent}, while all other classes remain substantially unaffected. Hence, the classifier exploits the deterministic mapping between the minority class and port~80, rather than learning signature-level patterns.
 
 \begin{figure}
 	\centering
@@ -28,9 +28,9 @@ During Task~2 we observed that every \verb|Brute Force| flow in the raw dataset 
 	\label{fig:task3_portswap_cm}
 \end{figure}
 
-\paragraph{Interpretation} The loss of recall is caused by the extreme class imbalance (only~285 \verb|Brute Force| samples in the test set before the modification) and the presence of an easy shortcut. The confusion-matrix comparison in \cref{fig:task3_portswap_cm} shows that almost every modified attack is now predicted as \verb|Benign|, confirming that the feature bias undermines generalisation.
+\paragraph{Interpretation} The loss of recall is caused by the extreme class imbalance (only~285 \verb|Brute Force| samples in the test set before the modification) and the presence of an easy shortcut. The confusion-matrix comparison in \cref{fig:task3_portswap_cm} shows that almost every modified attack is now predicted as \verb|Benign|, confirming that the feature bias undermines generalization.
 
-\subsection{Dataset rebuilt without the port feature}\label{sec:task_3.2}
+\subsection{Dataset rebuilt without the Destination port feature}\label{sec:task_3.2}
 To avoid this shortcut we removed \texttt{Destination Port} from the Dataset and repeated the preprocessing pipeline. The removal increases the number of duplicated rows because flows that differed only by their port now become identical and are collapsed during deduplication. The resulting class distribution is shown in \cref{tab:task3_classbalance}.
 
 \begin{table}
@@ -39,8 +39,7 @@ To avoid this shortcut we removed \texttt{Destination Port} from the Dataset and
 	\caption{Class counts before and after removing \texttt{Destination Port}.}
 	\label{tab:task3_classbalance}
 	\begin{tabular}{lcc}
-			oprule
-	Class & With port & Without port \\
+	Class & With Destination port & Without Destination port \\
 	\midrule
 	\verb|Benign| & 19242 & 16889 \\
 	\verb|Brute Force| & 1427 & 1427 \\

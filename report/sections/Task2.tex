@@ -20,7 +20,7 @@ We designed three shallow neural networks with a single hidden layer and we used
 \subsection{Model Selection and Performance Evaluation}\label{sec:task_2.2}
 To select the best model, we evaluate performance on the validation set using accuracy and per-class metrics (precision, recall, F1-score).
 
-\paragraph{Performance of the three linear models} \Cref{tab:metrics_2.2} presents the detailed classification reports for all three models on the validation set. The 32-neuron model achieves \SI{87.9}{\percent} accuracy, with strong performance on \verb|Benign| (F1 = 0.91) and \verb|DoS Hulk| (F1 = 0.93). The 64-neuron model reaches the highest accuracy of \SI{89.0}{\percent}, with balanced performance across \verb|Benign| (F1 = 0.92), \verb|DoS Hulk| (F1 = 0.93), and \verb|PortScan| (F1 = 0.86). The 128-neuron model, despite having more parameters, achieves \SI{88.4}{\percent} accuracy with similar F1-scores. Critically, all three models completely fail to detect \verb|Brute Force| attacks (F1 = 0.00), which represents the minority class. Based on validation accuracy and metrics, the 64-neuron model is selected as the best architecture.
+\paragraph{Performance of the three linear models} \Cref{tab:metrics_2.2} presents the detailed classification reports for all three models on the validation set. The 32-neuron model achieves \SI{87.9}{\percent} accuracy, with strong performance on \verb|Benign| (F1-score = 0.91) and \verb|DoS Hulk| (F1-score = 0.93). The 64-neuron model reaches the highest accuracy of \SI{89.0}{\percent}, with balanced performance across \verb|Benign| (F1-score = 0.92), \verb|DoS Hulk| (F1-score = 0.93), and \verb|PortScan| (F1-score = 0.86). The 128-neuron model, despite having more parameters, achieves \SI{88.4}{\percent} accuracy with similar F1-scores. Critically, all three models completely fail to detect \verb|Brute Force| attacks (F1-score = 0.00), which represents the minority class. Based on validation accuracy and metrics, the 64-neuron model is selected as the best architecture.
 
 \begin{table}
 \scriptsize
@@ -53,7 +53,7 @@ Using the best architecture (64 neurons), we introduce ReLU activation function 
 
 \paragraph{Training and validation performance} The ReLU model converges smoothly, reaching a validation loss of approximately 0.12, significantly lower than the linear model's 0.30. The ReLU activation enables the network to learn more complex decision boundaries, as evidenced by the improved loss values.
 
-\paragraph{Classification performance with ReLU} \Cref{tab:metrics_relu_2.3} presents the detailed classification report for the ReLU model on the validation set. The validation accuracy increases to \SI{96}{\percent}, representing a \SI{7}{\percent} improvement over the linear model. The ReLU model excels at detecting all classes: \verb|Benign| (F1 = 0.97), \verb|DoS Hulk| (F1 = 0.96), and \verb|PortScan| (F1 = 0.93). Remarkably, the model now successfully detects \verb|Brute Force| attacks (F1 = 0.85, precision = 0.78, recall = 0.94), demonstrating that non-linearity significantly improves the ability to learn minority class patterns. \Cref{fig:cm_relu_2.3} shows the confusion matrix for this model on the validation set, highlighting the substantial improvement across all classes.
+\paragraph{Classification performance with ReLU} \Cref{tab:metrics_relu_2.3} presents the detailed classification report for the ReLU model on the validation set. The validation accuracy increases to \SI{96}{\percent}, representing a \SI{7}{\percent} improvement over the linear model. The ReLU model excels at detecting all classes: \verb|Benign| (F1-score = 0.97), \verb|DoS Hulk| (F1-score = 0.96), and \verb|PortScan| (F1-score = 0.93). Remarkably, the model now successfully detects \verb|Brute Force| attacks (F1-score = 0.85, precision = 0.78, recall = 0.94), demonstrating that non-linearity significantly improves the ability to learn minority class patterns. \Cref{fig:cm_relu_2.3} shows the confusion matrix for this model on the validation set, highlighting the substantial improvement across all classes.
 
 \begin{table}
 \scriptsize
@@ -64,8 +64,8 @@ Using the best architecture (64 neurons), we introduce ReLU activation function 
 	\toprule
 	{Class} & {Precision} & {Recall} & {F1-score} & {Support} \\ \midrule
 	Benign 		& {0.97} & {0.97} & {0.97} & {3848} \\
-	Brute Force & {0.78} & {0.94} & {0.85} & {82} \\
-	DoS Hulk 	& {0.99} & {0.94} & {0.96} & {1020} \\
+	Brute Force & {0.78} & {0.94} & {0.85} & {286} \\
+	DoS Hulk 	& {0.99} & {0.94} & {0.96} & {773} \\
 	PortScan 	& {0.95} & {0.92} & {0.93} & {970} \\ \midrule
 	\multicolumn{4}{l}{Accuracy} & {0.96} \\
 	\bottomrule
@@ -87,4 +87,4 @@ Using the best architecture (64 neurons), we introduce ReLU activation function 
   	\caption{Performance comparison of all shallow neural network models.}\label{fig:comparison_2.4}
 \end{figure}
 
-\paragraph{Test set evaluation} The ReLU model achieves \SI{95}{\percent} accuracy on the test set, confirming its superior generalization compared to linear models. It is correct to evaluate on the test set since model selection was based solely on validation performance. The model demonstrates robust performance across all classes, including successful detection of \verb|Brute Force| attacks (test F1 = 0.86), showing that ReLU activation effectively addresses the learning challenges posed by class imbalance.
+\paragraph{Test set evaluation} The ReLU model achieves \SI{95}{\percent} accuracy on the test set, confirming its superior generalization compared to linear models. It is correct to evaluate on the test set since model selection was based solely on validation performance. The model demonstrates robust performance across all classes, including successful detection of \verb|Brute Force| attacks (test F1-score = 0.86), showing that ReLU activation effectively addresses the learning challenges posed by class imbalance.
